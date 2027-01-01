@@ -15,11 +15,22 @@ Each skill is built around a financial job, not a programming language. Where th
 | `audit-logging` | Who did what and when, without leaking private data | PCI DSS, FFIEC guidance | 3 |
 | `payment-idempotency` | Retries that never pay or post twice | Payment network and provider rules | 4 |
 | `payment-reconciliation` | Matching transactions to the ledger and explaining breaks | Nacha, ISO 20022 | 5 |
-| `customer-data-privacy` | Masking, access, retention and safe test data | GLBA Safeguards, 12 CFR 748 for credit unions | 6 |
+| `customer-data-privacy` | Design choices: which data to collect, who may see it, how long to keep it | GLBA Safeguards, 12 CFR 748 for credit unions | 6 |
 | `accessible-financial-forms` | React forms for applications, transfers and disclosures | WCAG 2.2 | 7 |
 | `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 8 |
 
 Suggested language order inside each skill: Node.js and React, then Python, .NET and Rust.
+
+## General skills
+
+Useful in any industry, and needed in almost every financial project.
+
+| Skill | What it would help with | Standard or guidance | Order |
+|---|---|---|---|
+| `pii-masking-check` | Finding personal data in code, logs, files and test data, then checking that it is masked, tokenized or removed | NIST SP 800-122 | 1 |
+| `synthetic-test-data` | Realistic made-up customers, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 2 |
+
+`pii-masking-check` finds and fixes exposed data in something that already exists. `customer-data-privacy` guides the design before it is built. `card-data-handling` adds the stricter rules for card numbers.
 
 ## For operations and compliance teams
 
