@@ -1,3 +1,5 @@
+![Charterwise logo: a bank front with a gold check mark](assets/logo.png)
+
 # Charterwise
 
 Financial institution skills for Claude, for people who build software for, or work in, banks and credit unions.
