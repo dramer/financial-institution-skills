@@ -4,17 +4,19 @@ Claude skills for people who build software for, or work in, banks and credit un
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Two skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
+**Status:** early draft. Three skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
 | [fibo-vocabulary](skills/fibo-vocabulary/SKILL.md) | Maps data models, API fields and events to FIBO terms, and suggests names that fit your language. |
+| [quality-requirements-interview](skills/quality-requirements-interview/SKILL.md) | Interviews the product owner and writes testable requirements for recovery, security, privacy, audit trail, retention and more. |
 | [reg-e-dispute-review](skills/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
 
 ### Example prompts
 
+- "Interview me about the non-functional requirements for our new dispute intake app."
 - "Map this account and transaction schema to FIBO and suggest better field names."
 - "A customer called on March 3 about two debit card purchases they don't recognize. What are our Reg E deadlines?"
 - "Review these dispute notes and tell me what is missing before we can decide."

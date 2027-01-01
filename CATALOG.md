@@ -9,6 +9,7 @@ Each skill is built around a financial job, not a programming language. Where th
 | Skill | What it would help with | Standard alongside FIBO | Order |
 |---|---|---|---|
 | `fibo-vocabulary` | Consistent names and definitions in models, APIs and events | None | Drafted |
+| `quality-requirements-interview` | Testable requirements for recovery, security, privacy, audit trail and retention | Agency safeguards rules, PCI DSS, WCAG | Drafted |
 | `card-data-handling` | Keeping card numbers out of logs, screens, storage and tests | PCI DSS | 1 |
 | `money-and-rounding` | Exact amounts, currency, rounding and allocation | ISO 4217 | 2 |
 | `audit-logging` | Who did what and when, without leaking private data | PCI DSS, FFIEC guidance | 3 |
