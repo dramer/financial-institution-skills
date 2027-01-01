@@ -4,18 +4,24 @@ Claude skills for people who build software for, or work in, banks and credit un
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Three skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in four groups: general, financial, federal and state.
+**Status:** early draft. Six skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in five groups: setup, general, financial, federal and state.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
+| [identifier-formats-setup](skills/identifier-formats-setup/SKILL.md) | Asks how your account, member and loan numbers look, and saves tested patterns in your own project. |
+| [pii-masking-check](skills/pii-masking-check/SKILL.md) | Finds the code that writes logs and makes sure that no personal data goes into them. Covers JavaScript, TypeScript, React, Python, .NET, Rust and Swift. |
+| [hardcoded-secrets-check](skills/hardcoded-secrets-check/SKILL.md) | Finds connection strings, passwords and keys in files without showing their values. |
 | [fibo-vocabulary](skills/fibo-vocabulary/SKILL.md) | Maps data models, API fields and events to FIBO terms, and suggests names that fit your language. |
 | [quality-requirements-interview](skills/quality-requirements-interview/SKILL.md) | Interviews the product owner and writes testable requirements for recovery, security, privacy, audit trail, retention and more. |
 | [reg-e-dispute-review](skills/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
 
 ### Example prompts
 
+- "Check our logging code and make sure no PII goes to the logs."
+- "Look for connection strings and passwords in this project."
+- "Set up our account number formats."
 - "Interview me about the non-functional requirements for our new dispute intake app."
 - "Map this account and transaction schema to FIBO and suggest better field names."
 - "A customer called on March 3 about two debit card purchases they don't recognize. What are our Reg E deadlines?"
@@ -31,7 +37,16 @@ claude plugin install financial-institution-skills@dramer-financial-institution-
 
 ## What it runs, sends and stores
 
-The plugin has no connectors, hooks or servers. The Regulation E skill can run one small Python script (standard library only) that calculates dates on the machine where Claude is working. The script makes no network calls and saves nothing. Anything you give Claude is handled under your own Claude plan and settings, so follow your institution's rules before using real customer data.
+The plugin has no connectors, hooks or servers. Four skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
+
+- `reg-e-dispute-review` calculates dates.
+- `identifier-formats-setup` tests number patterns.
+- `pii-masking-check` reads source code and log files.
+- `hardcoded-secrets-check` reads project files, and asks git which ones it tracks.
+
+The two checks report file names, line numbers and kinds of data, never the values. They search for names and patterns, so a clean result does not prove that a project is safe. Claude saves your number formats in your own project, only when you run the setup skill.
+
+Anything you give Claude is handled under your own Claude plan and settings, so follow your institution's rules before using real customer data.
 
 ## Important
 

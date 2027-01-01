@@ -4,22 +4,30 @@ A working list for deciding what to share. Everything not marked **Drafted** is 
 
 | Group | What belongs there |
 |---|---|
-| [General](#1-general) | Useful in any industry |
-| [Financial](#2-financial) | Useful at any financial institution, and not built around one law |
-| [Federal](#3-federal) | Built around US federal rules for banks and credit unions |
-| [State](#4-state) | Built around one state's law, starting with Florida |
+| [Setup](#1-setup) | Run once per institution or project, so that the other skills fit it |
+| [General](#2-general) | Useful in any industry |
+| [Financial](#3-financial) | Useful at any financial institution, and not built around one law |
+| [Federal](#4-federal) | Built around US federal rules for banks and credit unions |
+| [State](#5-state) | Built around one state's law, starting with Florida |
 
 Each skill is built around a job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Names and definitions follow [FIBO](https://github.com/edmcouncil/fibo). FIBO covers concepts, not controls, so each skill also names the rule or standard it relies on.
 
-## 1. General
+## 1. Setup
+
+| Skill | What it does | Used by | Order |
+|---|---|---|---|
+| `identifier-formats-setup` | Asks how the institution's account, member and loan numbers look, then builds and tests the patterns. They stay in the institution's own project. | `pii-masking-check`, `card-data-handling` | Drafted |
+
+## 2. General
 
 | Skill | What it would help with | Standard or guidance | Order |
 |---|---|---|---|
-| `pii-masking-check` | Finding personal data in code, logs, files and test data, then checking that it is masked, tokenized or removed | NIST SP 800-122 | 1 |
-| `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 2 |
-| `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 3 |
+| `pii-masking-check` | Finding the code that writes logs, and making sure that no personal data goes into them | NIST SP 800-122, OWASP Logging Cheat Sheet | Drafted |
+| `hardcoded-secrets-check` | Finding connection strings, passwords and keys in files without showing them, then moving and rotating them | OWASP Secrets Management Cheat Sheet | Drafted |
+| `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 1 |
+| `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 2 |
 
-## 2. Financial
+## 3. Financial
 
 | Skill | What it would help with | Standard alongside FIBO | Order |
 |---|---|---|---|
@@ -32,7 +40,7 @@ Each skill is built around a job, not a programming language. Where the job invo
 | `payment-reconciliation` | Matching transactions to the ledger and explaining breaks | Nacha, ISO 20022 | 5 |
 | `accessible-financial-forms` | React forms for applications, transfers and disclosures | WCAG 2.2 | 6 |
 
-## 3. Federal
+## 4. Federal
 
 Which rules apply depends on the type of institution and its regulator, so each skill asks before it cites one.
 
@@ -46,7 +54,7 @@ Which rules apply depends on the type of institution and its regulator, so each 
 | `adverse-action-reasons` | Check that denial reasons are specific and match the file | Regulation B, 12 CFR 1002.9 | 5 |
 | `marketing-compliance-check` | Trigger terms and missing disclosures in an ad | Regulations Z and DD | 6 |
 
-## 4. State
+## 5. State
 
 State skills start with the state's abbreviation, so nobody applies one in the wrong place. Each one states the law's edition and the date it was checked. If this group grows, each state can become its own plugin.
 
@@ -63,7 +71,7 @@ Two of these links show the 2025 statutes. Check the current edition before draf
 
 ## How overlapping skills divide the work
 
-- `customer-data-privacy` guides the design. `pii-masking-check` finds exposed data in something that already exists. `card-data-handling` adds the stricter rules for card numbers.
+- `customer-data-privacy` guides the design. `pii-masking-check` finds personal data that existing code writes to logs. `hardcoded-secrets-check` finds credentials in files. `card-data-handling` adds the stricter rules for card numbers.
 - Federal skills never assume state law. State skills say where federal law also applies.
 
 ## Left out on purpose
