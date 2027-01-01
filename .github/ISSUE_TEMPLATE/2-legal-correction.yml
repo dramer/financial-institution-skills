@@ -1,0 +1,52 @@
+name: Legal correction
+description: A law, rule, deadline or form is wrong or out of date.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post customer, member or employee data, account or card numbers, passwords, keys, internal system names or internal documents. Made-up examples are fine.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The name from the skills table in the README.
+      placeholder: pii-masking-check
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does the skill say?
+      description: Copy the sentence, or give the file and line.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+      description: Use your own words.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link to the law, regulation or agency page.
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective date
+      description: When the change takes effect, if you know.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that this contains no customer data, secrets or internal information.
+          required: true

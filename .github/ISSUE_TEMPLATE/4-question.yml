@@ -1,0 +1,22 @@
+name: Question
+description: Ask how something works or how to use it.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post customer, member or employee data, account or card numbers, passwords, keys, internal system names or internal documents. Made-up examples are fine.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: These skills are not legal advice, so nobody here can answer a question about your own case.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that this contains no customer data, secrets or internal information.
+          required: true

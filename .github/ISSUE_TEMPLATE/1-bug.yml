@@ -1,0 +1,52 @@
+name: Bug
+description: A skill or script does the wrong thing, fails or will not install.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post customer, member or employee data, account or card numbers, passwords, keys, internal system names or internal documents. Made-up examples are fine.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The name from the skills table in the README.
+      placeholder: pii-masking-check
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the error message, with anything private removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: What the result should have been.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone repeat it?
+      description: The request or command you used, with a made-up example.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The plugin version, and where you use Claude (Claude Code, claude.ai or another app).
+      placeholder: 0.6.0 in Claude Code on macOS
+    validations:
+      required: false
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that this contains no customer data, secrets or internal information.
+          required: true

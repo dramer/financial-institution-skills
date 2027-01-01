@@ -1,0 +1,36 @@
+name: New skill
+description: Suggest a skill, or a new state.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post customer, member or employee data, account or card numbers, passwords, keys, internal system names or internal documents. Made-up examples are fine.
+  - type: textarea
+    id: job
+    attributes:
+      label: What job should it help with?
+      description: Who does this work, and what do they need at the end? Check CATALOG.md first, because it may be listed already.
+    validations:
+      required: true
+  - type: input
+    id: group
+    attributes:
+      label: Group
+      description: Setup, general, financial, federal or state. For a state skill, name the state.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: Public source
+      description: Links to the laws, standards or guidance it would follow.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that this contains no customer data, secrets or internal information.
+          required: true

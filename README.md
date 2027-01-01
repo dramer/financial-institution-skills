@@ -91,4 +91,6 @@ These skills are not legal or compliance advice. They draft work for a qualified
 
 ## Help and contributions
 
-Open an issue for questions or corrections, and read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change. Never post customer data or internal documents. Licensed under [Apache 2.0](LICENSE). FIBO terms are included under the MIT License, see [NOTICE](NOTICE). This project is not affiliated with the EDM Council.
+[Open an issue](https://github.com/dramer/financial-institution-skills/issues/new/choose) to report a bug, correct a legal point, suggest a skill or ask a question. Never post customer data or internal documents. For a security problem, read [SECURITY.md](SECURITY.md) first. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
+
+Licensed under [Apache 2.0](LICENSE). FIBO terms are included under the MIT License, see [NOTICE](NOTICE). This project is not affiliated with the EDM Council.
