@@ -1,6 +1,8 @@
-# Financial Institution Skills
+# Charterwise
 
-Claude skills for people who build software for, or work in, banks and credit unions. Each skill is built around a financial job and uses [FIBO](https://github.com/edmcouncil/fibo) for its vocabulary.
+Financial institution skills for Claude, for people who build software for, or work in, banks and credit unions.
+
+Each skill is built around a financial job and uses [FIBO](https://github.com/edmcouncil/fibo) for its vocabulary.
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
@@ -69,7 +71,7 @@ These apply only in Florida. They need review by Florida counsel or compliance b
 
 ```bash
 claude plugin marketplace add dramer/financial-institution-skills
-claude plugin install financial-institution-skills@dramer-financial-institution-skills
+claude plugin install charterwise@dramer-financial-institution-skills
 ```
 
 ## What it runs, sends and stores

@@ -1,7 +1,8 @@
 {
-  "name": "financial-institution-skills",
-  "displayName": "Financial Institution Skills",
-  "version": "0.6.0",
+  "name": "charterwise",
+  "displayName": "Charterwise",
+  "version": "0.7.0",
+  "icon": "./.claude-plugin/icon.png",
   "description": "Skills for teams that build software for, or work in, banks and credit unions. Each one drafts work for a person to review and decide on.",
   "author": { "name": "dramer", "url": "https://github.com/dramer" },
   "homepage": "https://github.com/dramer/financial-institution-skills",
