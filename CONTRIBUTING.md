@@ -1,0 +1,31 @@
+# Contributing
+
+## What may go in this repository
+
+Everything here is public. A skill qualifies only if all of these are true:
+
+1. It is built from public sources (laws, regulations, agency guidance) or your own original work.
+2. You have the right to share it. Work made for an employer usually needs the employer's approval first.
+3. It contains no customer or member data, even masked. Examples are invented.
+4. It names no institution, vendor contract, internal system, host name, limit, threshold or fraud rule.
+5. It leaves the decision to a person.
+
+Keep institution-specific policy out of the skill. Have the skill ask for it instead.
+
+## Adding a skill
+
+1. Pick a candidate from [CATALOG.md](CATALOG.md) or open an issue to propose one.
+2. Create `skills/<name>/SKILL.md`. The folder name and the `name` field must match.
+3. In `description`, say what the skill does and when to use it.
+4. Cite the source of each regulatory statement, with the date it was checked.
+5. Use FIBO terms where they fit, and name the separate standard behind any control.
+6. Put language guidance in `references/node.md`, `python.md`, `dotnet.md`, `rust.md` and `react.md`, not in separate skills.
+7. Put date or money arithmetic in a tested script, not in prose.
+8. Add the skill to the README table and raise `version` in `.claude-plugin/plugin.json`.
+
+## Checks
+
+```bash
+claude plugin validate . --profile directory --strict
+python3 -m unittest discover tests
+```
