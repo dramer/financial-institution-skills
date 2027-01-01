@@ -4,7 +4,7 @@ Claude skills for people who build software for, or work in, banks and credit un
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Eight skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in five groups: setup, general, financial, federal and state.
+**Status:** early draft. Ten skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in five groups: setup, general, financial, federal and state.
 
 ## Skills
 
@@ -18,6 +18,8 @@ Anthropic's [financial-services](https://github.com/anthropics/financial-service
 | [reg-e-dispute-review](skills/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
 | [fl-exploitation-hold](skills/fl-exploitation-hold/SKILL.md) | **Florida.** Prepares dates, notices and records when a transaction may be delayed for suspected exploitation of an older or vulnerable adult. |
 | [fl-breach-notice](skills/fl-breach-notice/SKILL.md) | **Florida.** Works out who must be told about a data breach, by when, and how federal rules fit in. |
+| [fl-fair-access-check](skills/fl-fair-access-check/SKILL.md) | **Florida.** Reviews the reasons for denying or ending service, in a decision, policy or code, and gives complaint and attestation dates. |
+| [fl-unclaimed-property](skills/fl-unclaimed-property/SKILL.md) | **Florida.** Works out dormancy, owner notice and report dates for inactive accounts, checks and safe deposit boxes. |
 
 ### Example prompts
 
@@ -40,9 +42,9 @@ claude plugin install financial-institution-skills@dramer-financial-institution-
 
 ## What it runs, sends and stores
 
-The plugin has no connectors, hooks or servers. Six skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
+The plugin has no connectors, hooks or servers. Eight skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
 
-- `reg-e-dispute-review`, `fl-exploitation-hold` and `fl-breach-notice` calculate dates.
+- `reg-e-dispute-review` and the four Florida skills calculate dates.
 - `identifier-formats-setup` tests number patterns.
 - `pii-masking-check` reads source code and log files.
 - `hardcoded-secrets-check` reads project files, and asks git which ones it tracks.

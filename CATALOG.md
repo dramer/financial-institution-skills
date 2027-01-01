@@ -64,10 +64,10 @@ State skills start with the state's abbreviation, so nobody applies one in the w
 |---|---|---|---|
 | `fl-exploitation-hold` | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | Drafted |
 | `fl-breach-notice` | Who must be told about a data breach, by when, and how federal notice rules fit in | [s. 501.171](https://m.flsenate.gov/Statutes/501.171), Florida Statutes | Drafted |
-| `fl-fair-access-check` | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | 1 |
-| `fl-unclaimed-property` | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | 2 |
+| `fl-fair-access-check` | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | Drafted |
+| `fl-unclaimed-property` | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | Drafted |
 
-Both drafted skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
+All four skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
 
 ## How overlapping skills divide the work
 
