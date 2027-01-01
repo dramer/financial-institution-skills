@@ -1,10 +1,25 @@
 # Candidate skills
 
-A working list for deciding what to share. Everything not marked **Drafted** is a proposal. US rules are assumed.
+A working list for deciding what to share. Everything not marked **Drafted** is a proposal. Numbers show the suggested order within each group.
 
-Each skill is built around a financial job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Names and definitions follow [FIBO](https://github.com/edmcouncil/fibo). FIBO covers concepts, not controls, so each skill also names the rule or standard it relies on.
+| Group | What belongs there |
+|---|---|
+| [General](#1-general) | Useful in any industry |
+| [Financial](#2-financial) | Useful at any financial institution, and not built around one law |
+| [Federal](#3-federal) | Built around US federal rules for banks and credit unions |
+| [State](#4-state) | Built around one state's law, starting with Florida |
 
-## For teams building software
+Each skill is built around a job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Names and definitions follow [FIBO](https://github.com/edmcouncil/fibo). FIBO covers concepts, not controls, so each skill also names the rule or standard it relies on.
+
+## 1. General
+
+| Skill | What it would help with | Standard or guidance | Order |
+|---|---|---|---|
+| `pii-masking-check` | Finding personal data in code, logs, files and test data, then checking that it is masked, tokenized or removed | NIST SP 800-122 | 1 |
+| `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 2 |
+| `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 3 |
+
+## 2. Financial
 
 | Skill | What it would help with | Standard alongside FIBO | Order |
 |---|---|---|---|
@@ -15,33 +30,41 @@ Each skill is built around a financial job, not a programming language. Where th
 | `audit-logging` | Who did what and when, without leaking private data | PCI DSS, FFIEC guidance | 3 |
 | `payment-idempotency` | Retries that never pay or post twice | Payment network and provider rules | 4 |
 | `payment-reconciliation` | Matching transactions to the ledger and explaining breaks | Nacha, ISO 20022 | 5 |
-| `customer-data-privacy` | Design choices: which data to collect, who may see it, how long to keep it | GLBA Safeguards, 12 CFR 748 for credit unions | 6 |
-| `accessible-financial-forms` | React forms for applications, transfers and disclosures | WCAG 2.2 | 7 |
-| `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 8 |
+| `accessible-financial-forms` | React forms for applications, transfers and disclosures | WCAG 2.2 | 6 |
 
-Suggested language order inside each skill: Node.js and React, then Python, .NET and Rust.
+## 3. Federal
 
-## General skills
-
-Useful in any industry, and needed in almost every financial project.
-
-| Skill | What it would help with | Standard or guidance | Order |
-|---|---|---|---|
-| `pii-masking-check` | Finding personal data in code, logs, files and test data, then checking that it is masked, tokenized or removed | NIST SP 800-122 | 1 |
-| `synthetic-test-data` | Realistic made-up customers, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 2 |
-
-`pii-masking-check` finds and fixes exposed data in something that already exists. `customer-data-privacy` guides the design before it is built. `card-data-handling` adds the stricter rules for card numbers.
-
-## For operations and compliance teams
+Which rules apply depends on the type of institution and its regulator, so each skill asks before it cites one.
 
 | Skill | What it would produce | Public basis | Order |
 |---|---|---|---|
 | `reg-e-dispute-review` | Deadlines, missing facts and a case summary | Regulation E, 12 CFR 1005.11 | Drafted |
-| `complaint-triage` | Category, severity, possible regulation, draft acknowledgement | CFPB complaint categories | 1 |
-| `vendor-due-diligence` | Document checklist, gaps and questions | 2023 interagency third-party risk guidance | 2 |
-| `regulatory-change-summary` | What changed, who is affected and key dates | Federal Register, agency sites | 3 |
-| `adverse-action-reasons` | Check that denial reasons are specific and match the file | Regulation B, 12 CFR 1002.9 | 4 |
-| `marketing-compliance-check` | Trigger terms and missing disclosures in an ad | Regulations Z and DD | 5 |
+| `customer-data-privacy` | Design choices: which data to collect, who may see it, how long to keep it | Interagency safeguards guidelines, 12 CFR 748 for credit unions | 1 |
+| `complaint-triage` | Category, severity, possible regulation, draft acknowledgement | CFPB complaint categories | 2 |
+| `vendor-due-diligence` | Document checklist, gaps and questions | 2023 interagency third-party risk guidance | 3 |
+| `regulatory-change-summary` | What changed, who is affected and key dates | Federal Register, agency sites | 4 |
+| `adverse-action-reasons` | Check that denial reasons are specific and match the file | Regulation B, 12 CFR 1002.9 | 5 |
+| `marketing-compliance-check` | Trigger terms and missing disclosures in an ad | Regulations Z and DD | 6 |
+
+## 4. State
+
+State skills start with the state's abbreviation, so nobody applies one in the wrong place. Each one states the law's edition and the date it was checked. If this group grows, each state can become its own plugin.
+
+### Florida
+
+| Skill | What it would produce | Public basis | Order |
+|---|---|---|---|
+| `fl-exploitation-hold` | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | 1 |
+| `fl-breach-notice` | Who must be told about a data breach, by when, and how federal notice rules fit in | [s. 501.171](https://www.flsenate.gov/Laws/Statutes/2025/501.171), Florida Statutes | 2 |
+| `fl-fair-access-check` | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://www.flsenate.gov/Laws/Statutes/2025/Chapter655/All), Florida Statutes | 3 |
+| `fl-unclaimed-property` | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | 4 |
+
+Two of these links show the 2025 statutes. Check the current edition before drafting those skills.
+
+## How overlapping skills divide the work
+
+- `customer-data-privacy` guides the design. `pii-masking-check` finds exposed data in something that already exists. `card-data-handling` adds the stricter rules for card numbers.
+- Federal skills never assume state law. State skills say where federal law also applies.
 
 ## Left out on purpose
 

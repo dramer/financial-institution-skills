@@ -4,7 +4,7 @@ Claude skills for people who build software for, or work in, banks and credit un
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Three skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
+**Status:** early draft. Three skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in four groups: general, financial, federal and state.
 
 ## Skills
 
