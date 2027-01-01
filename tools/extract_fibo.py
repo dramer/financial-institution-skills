@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild skills/fibo-vocabulary/references/terms.md from a FIBO checkout.
+"""Rebuild skills/financial/fibo-vocabulary/references/terms.md from a FIBO checkout.
 
 Usage: python3 tools/extract_fibo.py PATH_TO_FIBO_CHECKOUT
 """
@@ -69,7 +69,7 @@ def main():
             out.append(f"| {text(classes[iri], 'rdfs:label')} | [{name}]({iri}) | {definition} |")
     if missing:
         sys.exit("Missing from FIBO:\n" + "\n".join(missing))
-    target = Path(__file__).parents[1] / "skills/fibo-vocabulary/references/terms.md"
+    target = Path(__file__).parents[1] / "skills/financial/fibo-vocabulary/references/terms.md"
     target.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {target}")
 

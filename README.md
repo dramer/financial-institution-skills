@@ -8,20 +8,52 @@ Anthropic's [financial-services](https://github.com/anthropics/financial-service
 
 ## Skills
 
+### Setup
+
+Run these first. Other skills use the files they save.
+
 | Skill | What it does |
 |---|---|
-| [identifier-formats-setup](skills/identifier-formats-setup/SKILL.md) | Asks how your account, member and loan numbers look, and saves tested patterns in your own project. |
-| [pii-masking-check](skills/pii-masking-check/SKILL.md) | Finds the code that writes logs and makes sure that no personal data goes into them. Covers JavaScript, TypeScript, React, Python, .NET, Rust and Swift. |
-| [hardcoded-secrets-check](skills/hardcoded-secrets-check/SKILL.md) | Finds connection strings, passwords and keys in files without showing their values. |
-| [fibo-vocabulary](skills/fibo-vocabulary/SKILL.md) | Maps data models, API fields and events to FIBO terms, and suggests names that fit your language. |
-| [quality-requirements-interview](skills/quality-requirements-interview/SKILL.md) | Interviews the product owner and writes testable requirements for recovery, security, privacy, audit trail, retention and more. |
-| [reg-e-dispute-review](skills/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
-| [fl-exploitation-hold](skills/fl-exploitation-hold/SKILL.md) | **Florida.** Prepares dates, notices and records when a transaction may be delayed for suspected exploitation of an older or vulnerable adult. |
-| [fl-breach-notice](skills/fl-breach-notice/SKILL.md) | **Florida.** Works out who must be told about a data breach, by when, and how federal rules fit in. |
-| [fl-fair-access-check](skills/fl-fair-access-check/SKILL.md) | **Florida.** Reviews the reasons for denying or ending service, in a decision, policy or code, and gives complaint and attestation dates. |
-| [fl-unclaimed-property](skills/fl-unclaimed-property/SKILL.md) | **Florida.** Works out dormancy, owner notice and report dates for inactive accounts, checks and safe deposit boxes. |
+| [identifier-formats-setup](skills/setup/identifier-formats-setup/SKILL.md) | Asks how your account, member and loan numbers look, and saves tested patterns in your own project. |
 
-### Example prompts
+### General
+
+Useful in any software project.
+
+| Skill | What it does |
+|---|---|
+| [pii-masking-check](skills/general/pii-masking-check/SKILL.md) | Finds the code that writes logs and makes sure that no personal data goes into them. Covers JavaScript, TypeScript, React, Python, .NET, Rust and Swift. |
+| [hardcoded-secrets-check](skills/general/hardcoded-secrets-check/SKILL.md) | Finds connection strings, passwords and keys in files without showing their values. |
+
+### Financial
+
+For any financial institution.
+
+| Skill | What it does |
+|---|---|
+| [fibo-vocabulary](skills/financial/fibo-vocabulary/SKILL.md) | Maps data models, API fields and events to FIBO terms, and suggests names that fit your language. |
+| [quality-requirements-interview](skills/financial/quality-requirements-interview/SKILL.md) | Interviews the product owner and writes testable requirements for recovery, security, privacy, audit trail, retention and more. |
+
+### Federal
+
+US federal rules, for institutions in every state.
+
+| Skill | What it does |
+|---|---|
+| [reg-e-dispute-review](skills/federal/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
+
+### State: Florida
+
+These apply only in Florida. They need review by Florida counsel or compliance before use.
+
+| Skill | What it does |
+|---|---|
+| [fl-exploitation-hold](skills/state/florida/fl-exploitation-hold/SKILL.md) | Prepares dates, notices and records when a transaction may be delayed for suspected exploitation of an older or vulnerable adult. |
+| [fl-breach-notice](skills/state/florida/fl-breach-notice/SKILL.md) | Works out who must be told about a data breach, by when, and how federal rules fit in. |
+| [fl-fair-access-check](skills/state/florida/fl-fair-access-check/SKILL.md) | Reviews the reasons for denying or ending service, in a decision, policy or code, and gives complaint and attestation dates. |
+| [fl-unclaimed-property](skills/state/florida/fl-unclaimed-property/SKILL.md) | Works out dormancy, owner notice and report dates for inactive accounts, checks and safe deposit boxes. |
+
+## Example prompts
 
 - "We may need to hold a wire for an older customer in Florida. What are the steps and dates?"
 - "Check our logging code and make sure no PII goes to the logs."

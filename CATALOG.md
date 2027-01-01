@@ -16,14 +16,14 @@ Each skill is built around a job, not a programming language. Where the job invo
 
 | Skill | What it does | Used by | Order |
 |---|---|---|---|
-| `identifier-formats-setup` | Asks how the institution's account, member and loan numbers look, then builds and tests the patterns. They stay in the institution's own project. | `pii-masking-check`, `card-data-handling` | Drafted |
+| [`identifier-formats-setup`](skills/setup/identifier-formats-setup/SKILL.md) | Asks how the institution's account, member and loan numbers look, then builds and tests the patterns. They stay in the institution's own project. | `pii-masking-check`, `card-data-handling` | Drafted |
 
 ## 2. General
 
 | Skill | What it would help with | Standard or guidance | Order |
 |---|---|---|---|
-| `pii-masking-check` | Finding the code that writes logs, and making sure that no personal data goes into them | NIST SP 800-122, OWASP Logging Cheat Sheet | Drafted |
-| `hardcoded-secrets-check` | Finding connection strings, passwords and keys in files without showing them, then moving and rotating them | OWASP Secrets Management Cheat Sheet | Drafted |
+| [`pii-masking-check`](skills/general/pii-masking-check/SKILL.md) | Finding the code that writes logs, and making sure that no personal data goes into them | NIST SP 800-122, OWASP Logging Cheat Sheet | Drafted |
+| [`hardcoded-secrets-check`](skills/general/hardcoded-secrets-check/SKILL.md) | Finding connection strings, passwords and keys in files without showing them, then moving and rotating them | OWASP Secrets Management Cheat Sheet | Drafted |
 | `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 1 |
 | `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 2 |
 
@@ -31,8 +31,8 @@ Each skill is built around a job, not a programming language. Where the job invo
 
 | Skill | What it would help with | Standard alongside FIBO | Order |
 |---|---|---|---|
-| `fibo-vocabulary` | Consistent names and definitions in models, APIs and events | None | Drafted |
-| `quality-requirements-interview` | Testable requirements for recovery, security, privacy, audit trail and retention | Agency safeguards rules, PCI DSS, WCAG | Drafted |
+| [`fibo-vocabulary`](skills/financial/fibo-vocabulary/SKILL.md) | Consistent names and definitions in models, APIs and events | None | Drafted |
+| [`quality-requirements-interview`](skills/financial/quality-requirements-interview/SKILL.md) | Testable requirements for recovery, security, privacy, audit trail and retention | Agency safeguards rules, PCI DSS, WCAG | Drafted |
 | `card-data-handling` | Keeping card numbers out of logs, screens, storage and tests | PCI DSS | 1 |
 | `money-and-rounding` | Exact amounts, currency, rounding and allocation | ISO 4217 | 2 |
 | `audit-logging` | Who did what and when, without leaking private data | PCI DSS, FFIEC guidance | 3 |
@@ -46,7 +46,7 @@ Which rules apply depends on the type of institution and its regulator, so each 
 
 | Skill | What it would produce | Public basis | Order |
 |---|---|---|---|
-| `reg-e-dispute-review` | Deadlines, missing facts and a case summary | Regulation E, 12 CFR 1005.11 | Drafted |
+| [`reg-e-dispute-review`](skills/federal/reg-e-dispute-review/SKILL.md) | Deadlines, missing facts and a case summary | Regulation E, 12 CFR 1005.11 | Drafted |
 | `customer-data-privacy` | Design choices: which data to collect, who may see it, how long to keep it | Interagency safeguards guidelines, 12 CFR 748 for credit unions | 1 |
 | `complaint-triage` | Category, severity, possible regulation, draft acknowledgement | CFPB complaint categories | 2 |
 | `vendor-due-diligence` | Document checklist, gaps and questions | 2023 interagency third-party risk guidance | 3 |
@@ -62,10 +62,10 @@ State skills start with the state's abbreviation, so nobody applies one in the w
 
 | Skill | What it would produce | Public basis | Order |
 |---|---|---|---|
-| `fl-exploitation-hold` | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | Drafted |
-| `fl-breach-notice` | Who must be told about a data breach, by when, and how federal notice rules fit in | [s. 501.171](https://m.flsenate.gov/Statutes/501.171), Florida Statutes | Drafted |
-| `fl-fair-access-check` | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | Drafted |
-| `fl-unclaimed-property` | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | Drafted |
+| [`fl-exploitation-hold`](skills/state/florida/fl-exploitation-hold/SKILL.md) | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | Drafted |
+| [`fl-breach-notice`](skills/state/florida/fl-breach-notice/SKILL.md) | Who must be told about a data breach, by when, and how federal notice rules fit in | [s. 501.171](https://m.flsenate.gov/Statutes/501.171), Florida Statutes | Drafted |
+| [`fl-fair-access-check`](skills/state/florida/fl-fair-access-check/SKILL.md) | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | Drafted |
+| [`fl-unclaimed-property`](skills/state/florida/fl-unclaimed-property/SKILL.md) | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | Drafted |
 
 All four skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
 

@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).parents[1] / "skills/reg-e-dispute-review/scripts"))
+sys.path.insert(0, str(Path(__file__).parents[1] / "skills/federal/reg-e-dispute-review/scripts"))
 from deadlines import deadlines  # noqa: E402
 
 NOTICE = date(2026, 3, 3)  # a Tuesday

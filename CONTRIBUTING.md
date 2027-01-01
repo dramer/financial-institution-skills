@@ -15,7 +15,7 @@ Keep institution-specific policy out of the skill. Have the skill ask for it ins
 ## Adding a skill
 
 1. Pick a candidate from [CATALOG.md](CATALOG.md) or open an issue to propose one.
-2. Create `skills/<name>/SKILL.md`. The folder name and the `name` field must match. Start a state skill's name with the state's abbreviation, such as `fl-`.
+2. Create `skills/<group>/<name>/SKILL.md`, where the group is `setup`, `general`, `financial`, `federal` or `state/<state>`. Add a new state's folder to `skills` in `.claude-plugin/plugin.json`, or its skills will not load. The folder name and the `name` field must match. Start a state skill's name with the state's abbreviation, such as `fl-`.
 3. In `description`, say what the skill does and when to use it.
 4. Cite the source of each regulatory statement, with the date it was checked.
 5. Use FIBO terms where they fit, and name the separate standard behind any control.

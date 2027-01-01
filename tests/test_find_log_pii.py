@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).parents[1] / "skills/pii-masking-check/scripts"))
+sys.path.insert(0, str(Path(__file__).parents[1] / "skills/general/pii-masking-check/scripts"))
 from find_log_pii import scan_text  # noqa: E402
 
 

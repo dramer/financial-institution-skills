@@ -5,12 +5,12 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).parents[1]
-sys.path[:0] = [str(ROOT / "skills/identifier-formats-setup/scripts"), str(ROOT / "skills/pii-masking-check/scripts")]
+sys.path[:0] = [str(ROOT / "skills/setup/identifier-formats-setup/scripts"), str(ROOT / "skills/general/pii-masking-check/scripts")]
 from check_formats import check  # noqa: E402
 from check_log_output import kinds_in  # noqa: E402
 from find_log_pii import load_formats, scan_text  # noqa: E402
 
-EXAMPLE = ROOT / "skills/identifier-formats-setup/assets/identifier-formats.example.json"
+EXAMPLE = ROOT / "skills/setup/identifier-formats-setup/assets/identifier-formats.example.json"
 
 
 class FormatTests(unittest.TestCase):

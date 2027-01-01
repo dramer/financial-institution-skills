@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-SKILLS = Path(__file__).parents[1] / "skills"
+SKILLS = Path(__file__).parents[1] / "skills/state/florida"
 sys.path[:0] = [str(path) for path in SKILLS.glob("fl-*/scripts")]
 from access_dates import complaint_deadline, next_attestation, response_deadline  # noqa: E402
 from hold_dates import hold_dates  # noqa: E402

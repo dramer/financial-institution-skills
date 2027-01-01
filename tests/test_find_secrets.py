@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).parents[1] / "skills/hardcoded-secrets-check/scripts"))
+sys.path.insert(0, str(Path(__file__).parents[1] / "skills/general/hardcoded-secrets-check/scripts"))
 from find_secrets import scan_text  # noqa: E402
 
 # Made-up values, joined at run time so that no file here holds a secret-shaped string.
