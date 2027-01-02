@@ -1,19 +1,18 @@
 {
-  "name": "charterwise",
-  "displayName": "Charterwise",
-  "version": "0.8.0",
+  "name": "veriwright",
+  "displayName": "Veriwright",
+  "version": "0.10.0",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Skills for teams that build software for, or work in, banks and credit unions. Each one drafts work for a person to review and decide on.",
-  "author": { "name": "dramer", "url": "https://github.com/dramer" },
+  "description": "Finds the rules that financial software must never break, and checks them with proofs, models and tests on the real code. Also finds personal data in logs and hardcoded secrets. Each skill drafts work for a person to review and decide on.",
+  "author": { "name": "David Ramer", "url": "https://github.com/dramer" },
   "homepage": "https://github.com/dramer/financial-institution-skills",
   "repository": "https://github.com/dramer/financial-institution-skills",
   "license": "Apache-2.0",
-  "keywords": ["banking", "credit-union", "compliance", "fibo", "pii", "secrets"],
+  "keywords": ["formal-verification", "invariants", "banking", "credit-union", "compliance", "pii", "secrets"],
   "skills": [
+    "./skills/verification/",
     "./skills/setup/",
     "./skills/general/",
-    "./skills/financial/",
-    "./skills/federal/",
-    "./skills/state/florida/"
+    "./skills/financial/"
   ]
 }

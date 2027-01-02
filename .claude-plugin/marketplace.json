@@ -1,12 +1,12 @@
 {
-  "name": "dramer-financial-institution-skills",
-  "owner": { "name": "dramer" },
+  "name": "dramer",
+  "owner": { "name": "David Ramer" },
   "description": "Skills for teams that build software for, or work in, banks and credit unions.",
   "plugins": [
     {
-      "name": "charterwise",
+      "name": "veriwright",
       "source": "./",
-      "description": "Skills for teams that build software for, or work in, banks and credit unions. Each one drafts work for a person to review and decide on."
+      "description": "Finds the rules that financial software must never break, and checks them with proofs, models and tests on the real code. Also finds personal data in logs and hardcoded secrets. Each skill drafts work for a person to review and decide on."
     }
   ]
 }

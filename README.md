@@ -1,16 +1,26 @@
-![Charterwise logo: a bank front with a gold check mark](assets/logo.png)
+![Veriwright logo: the math sign for "in every case", which looks like a V with a gold bar](assets/logo.png)
 
-# Charterwise
+# Veriwright
 
-Financial institution skills for Claude, for people who build software for, or work in, banks and credit unions.
+Skills for Claude that help teams show their financial software follows the rules it must never break. For people who build software for, or work in, banks and credit unions.
 
-Each skill is built around a financial job and uses [FIBO](https://github.com/edmcouncil/fibo) for its vocabulary.
+Each skill is built around a job that these teams do.
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Ten skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates in five groups: setup, general, financial, federal and state.
+**Status:** early draft. Six skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
 
 ## Skills
+
+### Verification
+
+The lead skill. Start here if your software moves money or makes decisions.
+
+| Skill | What it does |
+|---|---|
+| [formal-verification](skills/verification/formal-verification/SKILL.md) | Finds the rules your software must never break, gets the owner's approval, and checks them with proofs, models and tests on the real code. Includes a [worked example](skills/verification/formal-verification/examples/internal-transfer/README.md) for transfers. |
+
+The [proposal (PDF)](docs/veriwright-proposal.pdf) explains the thinking behind it.
 
 ### Setup
 
@@ -36,52 +46,31 @@ For any financial institution.
 
 | Skill | What it does |
 |---|---|
-| [fibo-vocabulary](skills/financial/fibo-vocabulary/SKILL.md) | Maps data models, API fields and events to FIBO terms, and suggests names that fit your language. |
 | [quality-requirements-interview](skills/financial/quality-requirements-interview/SKILL.md) | Interviews the product owner and writes testable requirements for recovery, security, privacy, audit trail, retention and more. |
-
-### Federal
-
-US federal rules, for institutions in every state.
-
-| Skill | What it does |
-|---|---|
-| [reg-e-dispute-review](skills/federal/reg-e-dispute-review/SKILL.md) | Reviews a US electronic fund transfer dispute, works out the Regulation E deadlines, lists missing facts and drafts a case summary for an analyst. |
-
-### State: Florida
-
-These apply only in Florida. They need review by Florida counsel or compliance before use.
-
-| Skill | What it does |
-|---|---|
-| [fl-exploitation-hold](skills/state/florida/fl-exploitation-hold/SKILL.md) | Prepares dates, notices and records when a transaction may be delayed for suspected exploitation of an older or vulnerable adult. |
-| [fl-fair-access-check](skills/state/florida/fl-fair-access-check/SKILL.md) | Reviews the reasons for denying or ending service, in a decision, policy or code, and gives complaint and attestation dates. |
-| [fl-unclaimed-property](skills/state/florida/fl-unclaimed-property/SKILL.md) | Works out dormancy, owner notice and report dates for inactive accounts, checks and safe deposit boxes. |
 
 ## Example prompts
 
-- "We may need to hold a wire for an older customer in Florida. What are the steps and dates?"
+- "What must never go wrong in our transfer service? Check that it can't."
+- "Claude wrote this payment retry code. Show me whether it can ever post twice."
 - "Check our logging code and make sure no PII goes to the logs."
 - "We had a data breach that affects people in Texas and California. Who do we tell, and by when?"
 - "Look for connection strings and passwords in this project."
 - "Set up our account number formats."
 - "Interview me about the non-functional requirements for our new dispute intake app."
-- "Map this account and transaction schema to FIBO and suggest better field names."
-- "A customer called on March 3 about two debit card purchases they don't recognize. What are our Reg E deadlines?"
-- "Review these dispute notes and tell me what is missing before we can decide."
-- "Draft the case summary for this ATM dispute. The account was opened three weeks ago."
 
 ## Install in Claude Code
 
 ```bash
 claude plugin marketplace add dramer/financial-institution-skills
-claude plugin install charterwise@dramer-financial-institution-skills
+claude plugin install veriwright@dramer
 ```
 
 ## What it runs, sends and stores
 
-The plugin has no connectors, hooks or servers. Eight skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
+The plugin has no connectors, hooks or servers. Five skills can run Python scripts on the machine where Claude is working. The scripts use only the standard library and make no network calls. Only `formal-verification` saves a file:
 
-- `reg-e-dispute-review`, `breach-notice` and the three Florida skills calculate dates.
+- `formal-verification` runs the check commands listed in your own registry, and saves the results beside it. Those commands can use other tools, such as your tests and a test database.
+- `breach-notice` calculates dates.
 - `identifier-formats-setup` tests number patterns.
 - `pii-masking-check` reads source code and log files.
 - `hardcoded-secrets-check` reads project files, and asks git which ones it tracks.
@@ -92,10 +81,10 @@ Anything you give Claude is handled under your own Claude plan and settings, so 
 
 ## Important
 
-These skills are not legal or compliance advice. They draft work for a qualified person to check. They do not decide claims, move money, file reports or contact customers. Rules change and state law, card network rules and your own policies may require more, so verify every citation and deadline before you rely on it.
+These skills are not legal or compliance advice. They draft work for a qualified person to check. They do not move money, file reports or contact customers. Rules change and state law, card network rules and your own policies may require more, so verify every citation and deadline before you rely on it.
 
 ## Help and contributions
 
 [Open an issue](https://github.com/dramer/financial-institution-skills/issues/new/choose) to report a bug, correct a legal point, suggest a skill or ask a question. Never post customer data or internal documents. For a security problem, read [SECURITY.md](SECURITY.md) first. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
-Licensed under [Apache 2.0](LICENSE). FIBO terms are included under the MIT License, see [NOTICE](NOTICE). This project is not affiliated with the EDM Council.
+Created by David Ramer ([dramer](https://github.com/dramer)). Licensed under [Apache 2.0](LICENSE), see [NOTICE](NOTICE).
