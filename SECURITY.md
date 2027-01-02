@@ -7,14 +7,14 @@
 - A skill that can be tricked into sharing private data or skipping a person's review
 - Real customer data, a password or a key anywhere in this repository
 
-A check that misses something, or flags something harmless, is usually a bug. Use the [bug form](https://github.com/dramer/financial-institution-skills/issues/new/choose), unless an example would reveal private information.
+A check that misses something, or flags something harmless, is usually a bug. Use the [bug form](https://github.com/dramer/veriwright/issues/new/choose), unless an example would reveal private information.
 
 ## How to report it
 
 **Do not put the details in a public issue.**
 
-1. Open the repository's [Security tab](https://github.com/dramer/financial-institution-skills/security). If it shows **Report a vulnerability**, use that. Only the maintainer can see the report.
-2. If the button is not there, open a [question](https://github.com/dramer/financial-institution-skills/issues/new/choose) that says only "I have a security report". Do not name the skill or describe the problem. The maintainer will arrange a private way to send it.
+1. Open the repository's [Security tab](https://github.com/dramer/veriwright/security). If it shows **Report a vulnerability**, use that. Only the maintainer can see the report.
+2. If the button is not there, open a [question](https://github.com/dramer/veriwright/issues/new/choose) that says only "I have a security report". Do not name the skill or describe the problem. The maintainer will arrange a private way to send it.
 
 Use made-up data in your report, never real customer data. If you found a real password or key, say where it is, but do not copy it.
 
