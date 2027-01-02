@@ -1,8 +1,8 @@
-![Charterwise logo: a bank front with a gold check mark](assets/logo.png)
+![Veriwright logo](assets/logo.png)
 
-# Charterwise
+# Veriwright
 
-Financial institution skills for Claude, for people who build software for, or work in, banks and credit unions.
+Skills for Claude that help teams show their financial software follows the rules it must never break. For people who build software for, or work in, banks and credit unions.
 
 Each skill is built around a job that these teams do.
 
@@ -60,7 +60,7 @@ For any financial institution.
 
 ```bash
 claude plugin marketplace add dramer/financial-institution-skills
-claude plugin install charterwise@dramer-financial-institution-skills
+claude plugin install veriwright@dramer-financial-institution-skills
 ```
 
 ## What it runs, sends and stores
