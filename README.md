@@ -20,6 +20,8 @@ The lead skill. Start here if your software moves money or makes decisions.
 |---|---|
 | [formal-verification](skills/verification/formal-verification/SKILL.md) | Finds the rules your software must never break, gets the owner's approval, and checks them with proofs, models and tests on the real code. Includes a [worked example](skills/verification/formal-verification/examples/internal-transfer/README.md) for transfers. |
 
+The [proposal (PDF)](docs/veriwright-proposal.pdf) explains the thinking behind it.
+
 ### Setup
 
 Run these first. Other skills use the files they save.
