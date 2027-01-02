@@ -4,6 +4,7 @@ A working list for deciding what to share. Everything not marked **Drafted** is 
 
 | Group | What belongs there |
 |---|---|
+| [Verification](#verification) | Showing that important rules hold in real code. The lead group |
 | [Setup](#1-setup) | Run once per institution or project, so that the other skills fit it |
 | [General](#2-general) | Useful in any industry |
 | [Financial](#3-financial) | Useful at any financial institution, and not built around one law |
@@ -11,6 +12,12 @@ A working list for deciding what to share. Everything not marked **Drafted** is 
 | [State](#5-state) | Built around a law that only some states have |
 
 Each skill is built around a job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Each skill names the rule or standard it relies on.
+
+## Verification
+
+| Skill | What it does | Standard or guidance | Order |
+|---|---|---|---|
+| [`formal-verification`](skills/verification/formal-verification/SKILL.md) | Finding rules that must always hold, getting them approved, and checking them with proofs, models and tests on real code | None | Drafted |
 
 ## 1. Setup
 

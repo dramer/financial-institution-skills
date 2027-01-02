@@ -1,0 +1,329 @@
+{
+  "invariants": [
+    {
+      "id": "FIN-001",
+      "name": "Conservation",
+      "criticality": "critical",
+      "statement": "An internal transfer never creates or loses money, even when it fails partway.",
+      "property": "After any sequence of transfer() calls, sum(accounts.balance) is unchanged, and each balance equals its opening balance plus its entries.",
+      "scope": "transfer() between two accounts in one currency and one database",
+      "assumptions": [
+        "Amounts are whole minor units",
+        "Only transfer() changes balances",
+        "There are no fees"
+      ],
+      "exclusions": [
+        "External payments",
+        "Fees and interest",
+        "Changes made by other programs"
+      ],
+      "source": "Made-up example",
+      "owner": "Payments product owner",
+      "approval": null,
+      "checks": [
+        {
+          "id": "arithmetic",
+          "method": "proof",
+          "target": "model",
+          "command": [
+            "{python}",
+            "model/arithmetic.py"
+          ],
+          "files": [
+            "model/arithmetic.py"
+          ],
+          "limits": "The arithmetic of one transfer only. Says nothing about the database, failures, retries or concurrent requests.",
+          "timeout_seconds": 60,
+          "counterexample": {
+            "exit_codes": [
+              10
+            ],
+            "text": "COUNTEREXAMPLE"
+          },
+          "control": {
+            "command": [
+              "{python}",
+              "model/arithmetic.py",
+              "--broken"
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "method": "test",
+          "target": "implementation",
+          "command": [
+            "{python}",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "test_transfer.py",
+            "-k",
+            "conservation"
+          ],
+          "files": [
+            "transfer.py",
+            "schema.sql",
+            "test_transfer.py",
+            "conftest.py",
+            "broken/__init__.py"
+          ],
+          "limits": "150 generated sequences on 3 accounts, one after another, and one forced failure. Not a proof.",
+          "timeout_seconds": 300,
+          "counterexample": {
+            "exit_codes": [
+              1
+            ],
+            "text": "AssertionError: FIN-001 broken"
+          },
+          "control": {
+            "command": [
+              "{python}",
+              "-m",
+              "pytest",
+              "-q",
+              "-p",
+              "no:cacheprovider",
+              "test_transfer.py",
+              "-k",
+              "conservation"
+            ],
+            "env": {
+              "TRANSFER_UNDER_TEST": "broken:no_transaction"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIN-002",
+      "name": "One posting for each key",
+      "criticality": "critical",
+      "statement": "Sending the same transfer again never moves the money twice.",
+      "property": "For every key, at most one debit and one credit are saved, also when requests with that key overlap. A key sent with different details is refused.",
+      "scope": "transfer() requests that carry a key, in one database",
+      "assumptions": [
+        "The caller sends the same key when it retries",
+        "Keys are kept forever"
+      ],
+      "exclusions": [
+        "A caller that makes a new key for a retry",
+        "Key expiry"
+      ],
+      "source": "Made-up example",
+      "owner": "Payments product owner",
+      "approval": null,
+      "checks": [
+        {
+          "id": "model",
+          "method": "model-check",
+          "target": "model",
+          "command": [
+            "java",
+            "-XX:+UseParallelGC",
+            "-Djava.io.tmpdir=${VERIFY_TMP}",
+            "-cp",
+            "${TLA_JAR}",
+            "tlc2.TLC",
+            "-metadir",
+            "${VERIFY_TMP}",
+            "-config",
+            "model/Transfer.cfg",
+            "model/Transfer.tla"
+          ],
+          "files": [
+            "model/Transfer.tla",
+            "model/Transfer.cfg",
+            "model/BrokenLateKey.cfg"
+          ],
+          "limits": "A model, not the code. 3 requests, opening balance 0 to 6, amount 1 to 3, 2 attempts each. Assumes atomic commits.",
+          "timeout_seconds": 300,
+          "counterexample": {
+            "exit_codes": [
+              12
+            ],
+            "text": "Invariant PostedOnce is violated"
+          },
+          "control": {
+            "command": [
+              "java",
+              "-XX:+UseParallelGC",
+              "-Djava.io.tmpdir=${VERIFY_TMP}",
+              "-cp",
+              "${TLA_JAR}",
+              "tlc2.TLC",
+              "-metadir",
+              "${VERIFY_TMP}",
+              "-config",
+              "model/BrokenLateKey.cfg",
+              "model/Transfer.tla"
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "method": "test",
+          "target": "implementation",
+          "command": [
+            "{python}",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "test_transfer.py",
+            "-k",
+            "retry or retries or key_cannot"
+          ],
+          "files": [
+            "transfer.py",
+            "schema.sql",
+            "test_transfer.py",
+            "conftest.py",
+            "broken/__init__.py"
+          ],
+          "limits": "6 requests forced to overlap once, a retry on a new connection, and one changed request. Not a proof.",
+          "timeout_seconds": 300,
+          "counterexample": {
+            "exit_codes": [
+              1
+            ],
+            "text": "AssertionError: FIN-002 broken"
+          },
+          "control": {
+            "command": [
+              "{python}",
+              "-m",
+              "pytest",
+              "-q",
+              "-p",
+              "no:cacheprovider",
+              "test_transfer.py",
+              "-k",
+              "retry or retries or key_cannot"
+            ],
+            "env": {
+              "TRANSFER_UNDER_TEST": "broken:late_key"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "CON-001",
+      "name": "Balance limit",
+      "criticality": "critical",
+      "statement": "Transfers that arrive at the same moment cannot take an account below its limit.",
+      "property": "accounts.balance >= accounts.min_balance after every committed transfer, for any overlap of requests.",
+      "scope": "transfer() requests from one account, in one database at the READ COMMITTED level",
+      "assumptions": [
+        "The opening balance is not below the limit",
+        "Only transfer() changes balances"
+      ],
+      "exclusions": [
+        "Holds and pending card payments",
+        "Other programs that debit the account"
+      ],
+      "source": "Made-up example",
+      "owner": "Deposit operations owner",
+      "approval": null,
+      "checks": [
+        {
+          "id": "model",
+          "method": "model-check",
+          "target": "model",
+          "command": [
+            "java",
+            "-XX:+UseParallelGC",
+            "-Djava.io.tmpdir=${VERIFY_TMP}",
+            "-cp",
+            "${TLA_JAR}",
+            "tlc2.TLC",
+            "-metadir",
+            "${VERIFY_TMP}",
+            "-config",
+            "model/Transfer.cfg",
+            "model/Transfer.tla"
+          ],
+          "files": [
+            "model/Transfer.tla",
+            "model/Transfer.cfg",
+            "model/BrokenNoLock.cfg"
+          ],
+          "limits": "A model, not the code. 3 requests, opening balance 0 to 6, amount 1 to 3, 2 attempts each. Assumes atomic commits.",
+          "timeout_seconds": 300,
+          "counterexample": {
+            "exit_codes": [
+              12
+            ],
+            "text": "Invariant WithinLimit is violated"
+          },
+          "control": {
+            "command": [
+              "java",
+              "-XX:+UseParallelGC",
+              "-Djava.io.tmpdir=${VERIFY_TMP}",
+              "-cp",
+              "${TLA_JAR}",
+              "tlc2.TLC",
+              "-metadir",
+              "${VERIFY_TMP}",
+              "-config",
+              "model/BrokenNoLock.cfg",
+              "model/Transfer.tla"
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "method": "test",
+          "target": "implementation",
+          "command": [
+            "{python}",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "test_transfer.py",
+            "-k",
+            "limit or opposite"
+          ],
+          "files": [
+            "transfer.py",
+            "schema.sql",
+            "test_transfer.py",
+            "conftest.py",
+            "broken/__init__.py"
+          ],
+          "limits": "6 requests forced to overlap, with enough money for 1, 3 or 6 of them. Limit of zero only. Not a proof.",
+          "timeout_seconds": 300,
+          "counterexample": {
+            "exit_codes": [
+              1
+            ],
+            "text": "AssertionError: CON-001 broken"
+          },
+          "control": {
+            "command": [
+              "{python}",
+              "-m",
+              "pytest",
+              "-q",
+              "-p",
+              "no:cacheprovider",
+              "test_transfer.py",
+              "-k",
+              "limit or opposite"
+            ],
+            "env": {
+              "TRANSFER_UNDER_TEST": "broken:no_lock"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

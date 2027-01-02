@@ -8,9 +8,17 @@ Each skill is built around a job that these teams do.
 
 Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
 
-**Status:** early draft. Five skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
+**Status:** early draft. Six skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
 
 ## Skills
+
+### Verification
+
+The lead skill. Start here if your software moves money or makes decisions.
+
+| Skill | What it does |
+|---|---|
+| [formal-verification](skills/verification/formal-verification/SKILL.md) | Finds the rules your software must never break, gets the owner's approval, and checks them with proofs, models and tests on the real code. Includes a [worked example](skills/verification/formal-verification/examples/internal-transfer/README.md) for transfers. |
 
 ### Setup
 
@@ -40,6 +48,8 @@ For any financial institution.
 
 ## Example prompts
 
+- "What must never go wrong in our transfer service? Check that it can't."
+- "Claude wrote this payment retry code. Show me whether it can ever post twice."
 - "Check our logging code and make sure no PII goes to the logs."
 - "We had a data breach that affects people in Texas and California. Who do we tell, and by when?"
 - "Look for connection strings and passwords in this project."
@@ -55,8 +65,9 @@ claude plugin install charterwise@dramer-financial-institution-skills
 
 ## What it runs, sends and stores
 
-The plugin has no connectors, hooks or servers. Four skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
+The plugin has no connectors, hooks or servers. Five skills can run Python scripts on the machine where Claude is working. The scripts use only the standard library and make no network calls. Only `formal-verification` saves a file:
 
+- `formal-verification` runs the check commands listed in your own registry, and saves the results beside it. Those commands can use other tools, such as your tests and a test database.
 - `breach-notice` calculates dates.
 - `identifier-formats-setup` tests number patterns.
 - `pii-masking-check` reads source code and log files.
