@@ -6,8 +6,6 @@ Skills for Claude that help teams show their financial software follows the rule
 
 Each skill is built around a job that these teams do.
 
-Anthropic's [financial-services](https://github.com/anthropics/financial-services) repository already covers investment banking, equity research, private equity, fund administration, wealth management and KYC document screening. This one is for retail and community institutions, and avoids repeating that work.
-
 **Status:** early draft. Six skills are drafted. [CATALOG.md](CATALOG.md) lists the candidates.
 
 ## Skills
@@ -61,7 +59,7 @@ For any financial institution.
 ## Install in Claude Code
 
 ```bash
-claude plugin marketplace add dramer/financial-institution-skills
+claude plugin marketplace add dramer/veriwright
 claude plugin install veriwright@dramer
 ```
 
@@ -85,6 +83,6 @@ These skills are not legal or compliance advice. They draft work for a qualified
 
 ## Help and contributions
 
-[Open an issue](https://github.com/dramer/financial-institution-skills/issues/new/choose) to report a bug, correct a legal point, suggest a skill or ask a question. Never post customer data or internal documents. For a security problem, read [SECURITY.md](SECURITY.md) first. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
+[Open an issue](https://github.com/dramer/veriwright/issues/new/choose) to report a bug, correct a legal point, suggest a skill or ask a question. Never post customer data or internal documents. For a security problem, read [SECURITY.md](SECURITY.md) first. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
 Created by David Ramer ([dramer](https://github.com/dramer)). Licensed under [Apache 2.0](LICENSE), see [NOTICE](NOTICE).
