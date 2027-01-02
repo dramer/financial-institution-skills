@@ -18,7 +18,7 @@ Show that important rules hold, and say exactly how far the evidence goes. A pro
 
 ## 1. Pick one small area
 
-Start with one workflow where a mistake costs money or trust and the rules rarely change. Internal transfers are a good first choice. Ask what business result the workflow is for, because correct code can still solve the wrong problem.
+If the user asks about a whole small service, treat it as the area. Otherwise start with one workflow where a mistake costs money or trust and the rules rarely change. Internal transfers are a good first choice. Ask what business result the workflow is for, because correct code can still solve the wrong problem.
 
 Ordinary tests are enough for screens, reports and rules that change often. Say so.
 
@@ -28,20 +28,20 @@ Read the requirements, policies, code, database schema and existing tests. Draft
 
 Look hardest at retries, requests that overlap, failures halfway through, and other programs that write to the same tables. Most real bugs are there, not in the arithmetic.
 
-If the requirements, policy and code disagree, list the disagreement as a question for the owner. Do not choose.
+If the requirements, policy and code disagree, list the disagreement as a question for the owner. Do not choose. If a serious rule is missing from the requirements, propose it and mark it as your proposal.
 
 ## 3. Write the registry
 
-Save the rules in `verification/registry.json` in the user's project. Copy the shape of [the example registry](examples/internal-transfer/registry.json). Each rule needs a plain statement, an exact property, scope, assumptions, exclusions, source and owner. Leave `approval` as `null`.
+Save the rules in `verification/registry.json` in the user's project. The fields are in [references/registry.md](references/registry.md). Leave `approval` as `null`.
 
 ## 4. Ask the owner
 
 Show the owner the plain statement, scope, assumptions, exclusions and one example of breaking the rule. Ask them to approve, change or reject it. Technical reviewers check the assumptions.
 
-Once a person has approved it, they record the approval, or tell you to, with the value from:
+Once a person has approved it, they record the approval, or tell you to, with the value from the command below. Run every command here from the user's project, and replace `SKILL` with the full path of this skill's folder.
 
 ```bash
-python3 scripts/verify.py digest verification/registry.json
+python3 SKILL/scripts/verify.py digest verification/registry.json
 ```
 
 ```json
@@ -50,11 +50,11 @@ python3 scripts/verify.py digest verification/registry.json
 
 If the meaning of the rule changes later, the approval stops counting. The script cannot tell who typed it, so protect the registry with a required review from the rule's owner.
 
-Draft checks may be built while approval is pending. Report the rule as not approved.
+If the owner is away, write down the questions, state the assumptions you chose, and carry on. Report the rule as not approved.
 
 ## 5. Build the checks
 
-Every critical rule needs at least one check that **runs the real code**. Add a model or proof where the logic is hard to cover with tests.
+Every critical rule needs at least one check that **runs the real code**. Start there. If a test already breaks the rule, stop and report it, because a model adds nothing until the code is fixed. Add a model or proof where the logic is hard to cover with tests.
 
 | The risk is in | Use |
 |---|---|
@@ -66,32 +66,34 @@ Every critical rule needs at least one check that **runs the real code**. Add a 
 
 For each check, also write a **broken version**: the same check on code or a model with one realistic fault. If the check passes the broken version, it proves nothing. The registry calls this `control`.
 
+**If the real code is already wrong**, a broken copy of it shows little. Write a proposed fix in the `verification` folder, register it as `reference`, and make the broken version one fault away from it. The check must fail on the real code and pass on the fix. Otherwise the check itself may be impossible to pass.
+
 ## 6. Run them
 
 Read the commands in the registry first, because this starts them:
 
 ```bash
-python3 scripts/verify.py run verification/registry.json
+python3 SKILL/scripts/verify.py run verification/registry.json
 ```
 
-Only these receipts count as results. Never edit `receipts.json` or report a result that you did not see run. A missing tool, a time limit or an unexpected error is **inconclusive**, never a pass.
+Only these receipts count as results. Never edit `receipts.json` or report a result that you did not see run. If you learn something useful another way, report it separately as "seen once, not in the saved results". A missing tool, a time limit or an unexpected error is **inconclusive**, never a pass.
 
 ## 7. Look into failures
 
-Read the counterexample, and repeat it as a small test against the real code. Then decide which is wrong: the code, the model, the check or the rule. If it is the rule, go back to the owner. Show a proposed code fix and wait for approval, unless the user has already asked for fixes.
+Read the counterexample. If it came from a model, repeat it as a small test against the real code. Then decide which is wrong: the code, the model, the check or the rule. If it is the rule, go back to the owner. Show a proposed code fix and wait for approval, unless the user has already asked for fixes.
 
 ## 8. Keep it true
 
 ```bash
-python3 scripts/verify.py check verification/registry.json
+python3 SKILL/scripts/verify.py check verification/registry.json
 ```
 
 This fails when a critical rule is not approved, has a failed, missing or inconclusive check, or has nothing that covers the real code. It also fails when a listed file has changed since the last run, so list every file that the rule depends on. Offer to add `run` to the build pipeline, with fixed tool versions.
 
 ## Report
 
-1. **Decision needed:** rules waiting for approval, and disagreements
-2. **Results:** the table from the script, with counterexamples first
+1. **Decision needed:** each rule waiting for approval, with its plain statement and an example of breaking it, and your questions
+2. **Results:** the table from the script, with each counterexample in plain words
 3. **Not covered:** assumptions, exclusions and limits, in plain words
 4. **Next:** the one check that would reduce the most risk
 

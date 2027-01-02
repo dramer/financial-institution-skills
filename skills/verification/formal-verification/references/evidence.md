@@ -7,7 +7,7 @@
 | **Tested** | Tests ran the code and found no failure | "No failure in 150 generated cases" |
 | **Never shown to fail** | The check passed, but has no broken version to compare with | Say that the check itself is untested |
 | **Disproven** | There is a counterexample | "Breaks when two requests arrive together", with the steps |
-| **Inconclusive** | Unknown, time limit, missing tool, unexpected error, or the broken version passed too | "We do not know" |
+| **Inconclusive** | Unknown, time limit, missing tool, unexpected error, the broken version was not caught, or the fixed version failed | "We do not know" |
 | **Out of date** | The rule, check or a listed file changed after the run | Run it again before saying anything |
 | **Not run** | No result | "Not checked" |
 

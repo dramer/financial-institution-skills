@@ -17,9 +17,9 @@ Start with property-based tests. They are the quickest to learn and they run the
 - **Impossible assumptions.** Anything can be proven about inputs that cannot exist. First check that some input satisfies the assumptions.
 - **A rule that repeats its own guard.** "If the balance is enough, the balance is enough" always holds.
 - **A model that nobody compares with the code.** Keep the same steps and names in both, and give every critical rule a test on the code too.
-- **Hoping for overlap.** Starting many threads often misses the bug. Hold a lock until every request is waiting, then release it, as [the example](../examples/internal-transfer/test_transfer.py) does.
+- **Hoping for overlap.** Starting many threads often misses the bug. Either hold a lock until every request is waiting, as [the example](../examples/internal-transfer/test_transfer.py) does, or pause one request between its database calls while another runs. The second way also finds bugs that come before the first lock.
 - **The wrong database.** Locks differ between products and isolation levels. Test on the same product, version and settings as production.
-- **Skipped tests.** Test tools often report skipped tests as success. Make a missing database stop the run with an error.
+- **Skipped tests.** Test tools often report skipped tests as success. A name filter that matches nothing may also pass. Make a missing database stop the run with an error, and let the broken version expose the rest.
 - **A failure for another reason.** A crash is not a counterexample. Put the rule's ID in each assertion message, and use it as `counterexample.text`.
 
 ## Z3
@@ -48,19 +48,28 @@ Coyote controls tasks inside the process. It does not control the database, so t
 
 ## TypeScript
 
-With `fast-check` 5, inside an `async` test:
+With `fast-check` 5 and Node's own test runner:
 
 ```typescript
-await fc.assert(fc.property(fc.nat(10_000), fc.nat(10_000), fc.array(fc.integer({ min: 1, max: 5_000 })),
-  (a, b, amounts) => {
-    const end = amounts.reduce(transfer, { a, b });
-    assert.equal(end.a + end.b, a + b, "FIN-001 broken");
-  }));
+import * as fc from "fast-check";
+
+// Without this, the assertion message is hidden and a counterexample looks inconclusive.
+const options = { noDefaultPlugins: true, plugins: [fc.defaultReporter({ includeErrorInReport: true })] };
+
+test("transfers preserve the total", async () => {
+  await fc.assert(fc.property(fc.nat(10_000), fc.nat(10_000), fc.array(fc.integer({ min: 1, max: 5_000 })),
+    (a, b, amounts) => {
+      const end = amounts.reduce(transfer, { a, b });
+      assert.equal(end.a + end.b, a + b, "FIN-001 broken");
+    }), options);
+});
 ```
 
 **Keep the `await`.** In version 5.0.1 a failure arrives after `fc.assert` returns, so without `await` the test is reported as passed.
 
-For overlapping async calls, wrap each read and write with `fc.scheduler()`'s `scheduleFunction`, start the calls, then `await s.waitIdle()`. Keep amounts as whole minor units. A JavaScript number is exact only up to `Number.MAX_SAFE_INTEGER`, so use `bigint` above that.
+For requests that overlap in PostgreSQL, copy [every-overlap.ts](../assets/every-overlap.ts). It interrupts one request before each of its database calls and runs another. For overlap inside one process, use `fc.scheduler()`: wrap each read and write with `scheduleFunction`, start the calls, then `await s.waitIdle()`. It knows nothing about database locks.
+
+Keep amounts as whole minor units. A JavaScript number is exact only up to `Number.MAX_SAFE_INTEGER`, so use `bigint` above that.
 
 ## Build pipeline
 

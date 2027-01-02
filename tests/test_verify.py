@@ -63,9 +63,8 @@ class VerifyTests(unittest.TestCase):
     def test_a_changed_rule_or_file_loses_its_approval_or_evidence(self):
         item = self.approve(rule(check()))
         self.call("run", item)
-        code, text = self.call("check", {**item, "scope": "wider"})
-        self.assertEqual(code, 1)
-        self.assertIn("changed since approval", text)
+        code, text = self.call("check", {**item, "criticality": "normal"})
+        self.assertIn("Changed since approval", text)
         (self.root / "app.txt").write_text("v2")
         code, text = self.call("check", item)
         self.assertEqual(code, 1)
@@ -89,6 +88,19 @@ class VerifyTests(unittest.TestCase):
         for broken in ((0, "fine"), (1, "some crash"), None):
             with self.subTest(broken=broken):
                 self.assertEqual(self.call("run", self.approve(rule(check(broken=broken))))[0], 1)
+
+    def test_a_failure_must_not_also_hit_the_fixed_version(self):
+        for fixed, expected in (((0, "fine"), "Disproven"), ((1, "R-1 broken"), "Inconclusive"), ((1, "crash"), "Inconclusive")):
+            with self.subTest(fixed=fixed):
+                given = check(1, "R-1 broken", reference={"command": ["{python}", "-c", CODE, str(fixed[0]), fixed[1]]})
+                self.assertIn(f"| {expected}", self.call("run", self.approve(rule(given)))[1])
+
+    def test_a_switch_left_in_the_shell_does_not_reach_the_real_run(self):
+        code = "import os, sys; bad = os.environ.get('SWITCH'); print('R-1 broken' if bad else 'fine'); sys.exit(bool(bad))"
+        command = ["{python}", "-c", code]
+        given = check(command=command, control={"command": command, "env": {"SWITCH": "on"}})
+        with mock.patch.dict("os.environ", {"SWITCH": "on"}):
+            self.assertEqual(self.call("run", self.approve(rule(given)))[0], 0)
 
     def test_a_model_alone_does_not_cover_the_code(self):
         code, text = self.call("run", self.approve(rule(check(method="proof", target="model"))))

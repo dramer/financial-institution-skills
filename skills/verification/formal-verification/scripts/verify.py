@@ -20,7 +20,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LABELS = {"proof": "Proven", "model-check": "Model checked", "test": "Tested"}
-MEANING = ("id", "statement", "property", "scope", "assumptions", "exclusions")
+MEANING = ("id", "criticality", "statement", "property", "scope", "assumptions", "exclusions",
+           "source", "owner")
 TEXT = ("id", "name", "statement", "property", "scope", "source", "owner")
 
 
@@ -75,9 +76,10 @@ def problems(registry):
                 found.append(f"{label}: counterexample needs exit_codes and text")
             elif 0 in sign["exit_codes"]:
                 found.append(f"{label}: exit code 0 cannot mean a counterexample")
-            control = check.get("control")
-            if control is not None and (not isinstance(control, dict) or not control.get("command")):
-                found.append(f"{label}: control needs a command")
+            for other in ("control", "reference"):
+                spec = check.get(other)
+                if spec is not None and (not isinstance(spec, dict) or not spec.get("command")):
+                    found.append(f"{label}: {other} needs a command")
     return found
 
 
@@ -91,8 +93,11 @@ def file_hashes(root, names):
 
 def execute(root, check, spec):
     """Return (outcome, exit code, output). Only a recognized result is conclusive."""
+    # A switch left set in the shell must not make the real run use the broken version.
+    switches = {key for other in ("control", "reference")
+                for key in (check.get(other) or {}).get("env", {})}
     with tempfile.TemporaryDirectory() as scratch:
-        env = {**os.environ, "VERIFY_TMP": scratch, "PYTHONDONTWRITEBYTECODE": "1",
+        env = {**{k: v for k, v in os.environ.items() if k not in switches}, "VERIFY_TMP": scratch, "PYTHONDONTWRITEBYTECODE": "1",
                **spec.get("env", {})}
         command = []
         for part in spec["command"]:
@@ -121,11 +126,23 @@ def execute(root, check, spec):
 
 def commit(root):
     try:
-        done = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, text=True,
-                              capture_output=True)
+        head, changes = (subprocess.run(["git", *args], cwd=root, text=True, capture_output=True)
+                         for args in (("rev-parse", "HEAD"), ("status", "--porcelain")))
     except OSError:
         return None
-    return done.stdout.strip() if done.returncode == 0 else None
+    if head.returncode:
+        return None
+    return head.stdout.strip() + (" with uncommitted changes" if changes.stdout.strip() else "")
+
+
+def excerpt(output, text):
+    """The lines that explain a result, rather than the summary at the end."""
+    lines = output.strip().splitlines()
+    for sign in (text, "Error", "error"):
+        for number, line in enumerate(lines):
+            if sign in line:
+                return lines[max(0, number - 1):number + 7]
+    return lines[-8:]
 
 
 def run(registry, root, receipts, only):
@@ -138,25 +155,34 @@ def run(registry, root, receipts, only):
             start = time.monotonic()
             outcome, code, output = execute(root, check, check)
             receipt = {
-                "outcome": outcome, "exit_code": code, "output": output[-3000:],
-                "control": None, "check": digest(check), "meaning": meaning(invariant),
+                "outcome": outcome, "exit_code": code,
+                "output": "\n".join(excerpt(output, check["counterexample"]["text"]))[:3000],
+                "control": None, "reference": None, "check": digest(check), "meaning": meaning(invariant),
                 "files": before, "commit": commit(root),
                 "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             }
             if check.get("control"):
-                caught, _, told = execute(root, check, check["control"])
-                receipt["control"] = "caught" if caught == "counterexample" else "missed"
-                receipt["control_output"] = told[-3000:]
+                result, _, told = execute(root, check, check["control"])
+                receipt["control"] = {"counterexample": "caught", "holds": "missed"}.get(result, "unclear")
+                receipt["control_output"] = "\n".join(
+                    excerpt(told, check["counterexample"]["text"]))[:3000]
+            if check.get("reference"):
+                result, _, told = execute(root, check, check["reference"])
+                receipt["reference"] = {"holds": "passed", "counterexample": "failed"}.get(result, "unclear")
+                receipt["reference_output"] = "\n".join(
+                    excerpt(told, check["counterexample"]["text"]))[:3000]
             if file_hashes(root, check["files"]) != before:
                 receipt["outcome"] = "inconclusive"
                 receipt["output"] = "A listed file changed during the run"
             receipt["seconds"] = round(time.monotonic() - start, 1)
             receipts[key] = receipt
-            print(f"{key}: {receipt['outcome']}, broken version: {receipt['control'] or 'none'} "
-                  f"({receipt['seconds']} s)")
-            if outcome == "inconclusive" or receipt["control"] == "missed":
-                shown = output if outcome == "inconclusive" else receipt["control_output"]
-                print("  " + "\n  ".join(shown.strip().splitlines()[-8:]))
+            print(f"{key}: {receipt['outcome']}, broken version: {receipt['control'] or 'none'}, "
+                  f"fixed version: {receipt['reference'] or 'none'} ({receipt['seconds']} s)")
+            for bad, name in ((receipt["outcome"] == "inconclusive", "output"),
+                              (receipt["control"] in ("missed", "unclear"), "control_output"),
+                              (receipt["reference"] in ("failed", "unclear"), "reference_output")):
+                if bad:
+                    print(f"  {name}:\n    " + "\n    ".join(receipt[name].splitlines()))
 
 
 def label(root, invariant, check, receipt):
@@ -167,12 +193,14 @@ def label(root, invariant, check, receipt):
             or receipt["files"] != file_hashes(root, check["files"])
             or None in receipt["files"].values()):
         return "Out of date", False
+    if receipt["reference"] in ("failed", "unclear"):
+        return f"Inconclusive (fixed version: {receipt['reference']})", False
     if receipt["outcome"] == "counterexample":
         return "Disproven", False
     if receipt["outcome"] != "holds":
         return "Inconclusive", False
-    if receipt["control"] == "missed":
-        return "Inconclusive (missed the broken version)", False
+    if receipt["control"] in ("missed", "unclear"):
+        return f"Inconclusive (broken version: {receipt['control']})", False
     if receipt["control"] is None:
         return f"{LABELS[check['method']]}, never shown to fail", invariant["criticality"] != "critical"
     return LABELS[check["method"]], True
@@ -191,18 +219,18 @@ def assess(registry, root, receipts):
             state = f"Approval recorded: {approval['by']}, {approval['date']}"
         if critical and not state.startswith("Approval"):
             failures.append(f"{name}: {state.lower()}")
-        covered = False
+        covered, before = False, len(failures)
         for check in invariant["checks"]:
             text, good = label(root, invariant, check, receipts.get(f"{name}/{check['id']}"))
-            rows.append((name, state, check["id"], check["target"], text, check["limits"]))
+            rows.append((f"{name} {invariant['name']}", state, check["id"], check["target"], text))
             covered |= good and check["target"] == "implementation"
             if text == "Disproven" or (critical and not good):
                 failures.append(f"{name}/{check['id']}: {text.lower()}")
         if not invariant["checks"]:
-            rows.append((name, state, "none", "none", "Not run", "No checks"))
-        if critical and not covered:
+            rows.append((f"{name} {invariant['name']}", state, "none", "none", "Not run"))
+        if critical and not covered and not any("/" in f for f in failures[before:]):
             failures.append(f"{name}: nothing current supports it in the running code")
-    return rows, failures
+    return sorted(rows, key=lambda row: row[4] != "Disproven"), failures
 
 
 def main():
@@ -235,9 +263,19 @@ def main():
         saved.write_text(json.dumps(receipts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print()
     rows, failures = assess(registry, root, receipts)
-    print("| Rule | Approval | Check | Covers | Evidence | Limits |\n|---|---|---|---|---|---|")
+    print("| Rule | Approval | Check | Covers | Evidence |\n|---|---|---|---|---|")
     for row in rows:
         print("| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |")
+    checks = [(f"{i['id']}/{c['id']}", i, c) for i in registry["invariants"] for c in i["checks"]]
+    for key, invariant, check in checks:
+        if label(root, invariant, check, receipts.get(key))[0] == "Disproven":
+            print(f"\nCounterexample for {key}:\n  " + "\n  ".join(receipts[key]["output"].splitlines()))
+    limits = {}
+    for key, _, check in checks:
+        limits.setdefault(check["limits"], []).append(key)
+    print("\nLimits:")
+    for text, keys in limits.items():
+        print(f"- {', '.join(keys)}: {text}")
     print("\nGate: " + ("FAILED\n- " + "\n- ".join(failures) if failures else "passed"))
     return 1 if failures else 0
 
