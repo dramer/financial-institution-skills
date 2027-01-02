@@ -315,7 +315,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="print JSON")
     parser.add_argument("--fail-on", choices=["high", "medium", "review"],
                         help="exit with code 1 when a finding is at or above this level")
-    parser.add_argument("--formats", type=Path, help="JSON file with the institution's own number formats")
+    parser.add_argument("--formats", type=Path, help="JSON file with your organization's own number formats")
     parser.add_argument("--show-errors", action="store_true", help="list each logged error object, not only the count")
     args = parser.parse_args()
     if not args.path.exists():

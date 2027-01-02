@@ -1,6 +1,6 @@
 # Worked example: internal transfer
 
-A made-up transfer between two accounts, in Python and PostgreSQL. It shows the method. It is not ready for production use.
+A made-up transfer between two accounts, in Python and PostgreSQL. It shows the method, which is the same for software that does not handle money: a stock move, a booking or a plan limit breaks in the same places. It is not ready for production use.
 
 | Rule | Model or proof | Test on the real code | Broken version that the test must catch |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Every check passes and every broken version is caught. **The gate still fails**,
 
 ## What this does not show
 
-- Whether these are the right rules for an institution
+- Whether these are the right rules for your organization
 - Permissions, holds, fees, other currencies, or transfers to another system
 - Other programs that change the same accounts
 - Anything about a different database product or isolation level

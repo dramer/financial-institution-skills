@@ -1,6 +1,6 @@
-# US federal rules to ask about
+# Card data and US banking rules to ask about
 
-A starting list, checked 2027-01-01. It is not complete and is not legal advice. Confirm with compliance which rules apply, and check the current text. State law, contracts and the institution's policies may require more.
+For systems that take card payments, or that belong to a US bank or credit union. A starting list, checked 2027-01-01. It is not complete and is not legal advice. Confirm with compliance which rules apply, and check the current text. State law, contracts and the institution's policies may require more.
 
 | When the system involves | Ask about | Source |
 |---|---|---|

@@ -1,26 +1,26 @@
 ---
 name: identifier-formats-setup
-description: Sets up an institution's own number formats (account, member, customer, loan, application) as tested regular expressions that other skills can read. Asks for each format, builds the pattern, tests it on made-up numbers and saves it in the institution's own project. Use before a PII or card data check, or when someone asks for a regex for account or member numbers.
+description: Sets up an organization's own ID and number formats (customer, account, order, employee, patient, member, loan) as tested regular expressions that other skills can read. Asks for each format, builds the pattern, tests it on made-up numbers and saves it in the organization's own project. Use before a PII or card data check, or when someone asks for a regex for account, customer or other ID numbers.
 license: Apache-2.0
 ---
 
 # Identifier formats setup
 
-Account and member numbers look different at every institution. This setup records the formats once, so that other skills can recognize them.
+Customer, account and order numbers look different in every organization. This setup records the formats once, so that other skills can recognize them.
 
-**Never ask for a real account, member or loan number.** Ask for a description of the format. If the user pastes what may be a real number, do not repeat or save it, and make up an example with the same shape.
+**Never ask for a real customer, account or other ID number.** Ask for a description of the format. If the user pastes what may be a real number, do not repeat or save it, and make up an example with the same shape.
 
 ## 1. Ask
 
-First ask which identifiers the institution uses: account, member or customer, loan, application, employee or other. Then, for each one, ask one question at a time:
+First ask which identifiers the organization uses: customer or member, account, order, employee, patient, loan, application or other. Then, for each one, ask one question at a time:
 
 1. How long is it? Can the length vary, and are leading zeros kept?
 2. Digits only, or letters too? Any fixed prefix, suffix or separator?
 3. Is it ever written in more than one way, such as with and without dashes?
-4. Does part of it mean something, such as a branch, a product or a check digit?
+4. Does part of it mean something, such as a location, a product or a check digit?
 5. What is it called in code, databases and reports? For example, `acctRef` or `share_no`.
 
-If the user does not know, suggest who might: the core system administrator or the data team.
+If the user does not know, suggest who might: the administrator of the main system or the data team.
 
 Do not ask about card numbers, Social Security numbers or ABA routing numbers. They follow public formats.
 
@@ -43,7 +43,7 @@ Fix every error. Explain each warning, and let the user decide whether the patte
 
 ## 4. Keep it private
 
-The file describes internal formats, so it belongs in the institution's private project. Before saving, check whether the project's repository is public. If it is, or you cannot tell, add the file to `.gitignore` and say so. Never add it to a shared or public skills repository.
+The file describes internal formats, so it belongs in the organization's private project. Before saving, check whether the project's repository is public. If it is, or you cannot tell, add the file to `.gitignore` and say so. Never add it to a shared or public skills repository.
 
 ## Output
 

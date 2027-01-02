@@ -34,7 +34,7 @@ def kinds_in(line, formats=()):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("logs", type=Path, nargs="+", help="log files")
-    parser.add_argument("--formats", type=Path, help="JSON file with the institution's own number formats")
+    parser.add_argument("--formats", type=Path, help="JSON file with your organization's own number formats")
     args = parser.parse_args()
     try:
         formats = load_formats(args.formats) if args.formats else []

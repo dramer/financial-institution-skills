@@ -1,13 +1,13 @@
 # Candidate skills
 
-A working list for deciding what to share. Everything not marked **Drafted** is a proposal. Numbers show the suggested order within each group.
+A working list for deciding what to share. Veriwright is for any software. The financial, federal and state groups add to it for teams that need them. Everything not marked **Drafted** is a proposal. Numbers show the suggested order within each group.
 
 | Group | What belongs there |
 |---|---|
 | [Verification](#verification) | Showing that important rules hold in real code. The lead group |
-| [Setup](#1-setup) | Run once per institution or project, so that the other skills fit it |
-| [General](#2-general) | Useful in any industry |
-| [Financial](#3-financial) | Useful at any financial institution, and not built around one law |
+| [Setup](#1-setup) | Run once per organization or project, so that the other skills fit it |
+| [General](#2-general) | Useful in any software project |
+| [Financial](#3-financial) | Extra help for software that handles money, and not built around one law. Nothing drafted yet |
 | [Federal](#4-federal) | Built around US federal rules for banks and credit unions |
 | [State](#5-state) | Built around a law that only some states have |
 
@@ -23,7 +23,7 @@ Each skill is built around a job, not a programming language. Where the job invo
 
 | Skill | What it does | Used by | Order |
 |---|---|---|---|
-| [`identifier-formats-setup`](skills/setup/identifier-formats-setup/SKILL.md) | Asks how the institution's account, member and loan numbers look, then builds and tests the patterns. They stay in the institution's own project. | `pii-masking-check`, `card-data-handling` | Drafted |
+| [`identifier-formats-setup`](skills/setup/identifier-formats-setup/SKILL.md) | Asks how the organization's customer, account, order and other ID numbers look, then builds and tests the patterns. They stay in the organization's own project. | `pii-masking-check`, `card-data-handling` | Drafted |
 
 ## 2. General
 
@@ -32,14 +32,14 @@ Each skill is built around a job, not a programming language. Where the job invo
 | [`pii-masking-check`](skills/general/pii-masking-check/SKILL.md) | Finding the code that writes logs, and making sure that no personal data goes into them | NIST SP 800-122, OWASP Logging Cheat Sheet | Drafted |
 | [`hardcoded-secrets-check`](skills/general/hardcoded-secrets-check/SKILL.md) | Finding connection strings, passwords and keys in files without showing them, then moving and rotating them | OWASP Secrets Management Cheat Sheet | Drafted |
 | [`breach-notice`](skills/general/breach-notice/SKILL.md) | Who must be told about a data breach, by when, and how federal notice rules fit in. One page for each state: California, Florida, Illinois, New York and Texas so far | Each state's breach law | Drafted |
-| `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 1 |
+| [`quality-requirements-interview`](skills/general/quality-requirements-interview/SKILL.md) | Testable requirements for recovery, security, privacy, audit trail and retention | WCAG, PCI DSS, US banking safeguards rules | Drafted |
+| `synthetic-test-data` | Realistic made-up people, orders, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 1 |
 | `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 2 |
 
 ## 3. Financial
 
 | Skill | What it would help with | Standard or guidance | Order |
 |---|---|---|---|
-| [`quality-requirements-interview`](skills/financial/quality-requirements-interview/SKILL.md) | Testable requirements for recovery, security, privacy, audit trail and retention | Agency safeguards rules, PCI DSS, WCAG | Drafted |
 | `card-data-handling` | Keeping card numbers out of logs, screens, storage and tests | PCI DSS | 1 |
 | `money-and-rounding` | Exact amounts, currency, rounding and allocation | ISO 4217 | 2 |
 | `audit-logging` | Who did what and when, without leaking private data | PCI DSS, FFIEC guidance | 3 |

@@ -22,4 +22,4 @@ Use made-up data in your report, never real customer data. If you found a real p
 
 One person maintains this project, so there is no promised reply time. Fixes go into the latest version only.
 
-If a secret or customer data from your own institution was exposed, follow your institution's incident process first. Do not wait for a reply here.
+If a secret or customer data from your own organization was exposed, follow your organization's incident process first. Do not wait for a reply here.

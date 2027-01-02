@@ -1,18 +1,17 @@
 {
   "name": "veriwright",
   "displayName": "Veriwright",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Finds the rules that financial software must never break, and checks them with proofs, models and tests on the real code. Also finds personal data in logs and hardcoded secrets. Each skill drafts work for a person to review and decide on.",
+  "description": "Finds the rules that your software must never break, and checks them with proofs, models and tests on the real code. Also finds personal data in logs and hardcoded secrets. Each skill drafts work for a person to review and decide on.",
   "author": { "name": "David Ramer", "url": "https://github.com/dramer" },
   "homepage": "https://github.com/dramer/veriwright",
   "repository": "https://github.com/dramer/veriwright",
   "license": "Apache-2.0",
-  "keywords": ["formal-verification", "invariants", "banking", "credit-union", "compliance", "pii", "secrets"],
+  "keywords": ["formal-verification", "invariants", "testing", "requirements", "banking", "compliance", "pii", "secrets"],
   "skills": [
     "./skills/verification/",
     "./skills/setup/",
-    "./skills/general/",
-    "./skills/financial/"
+    "./skills/general/"
   ]
 }

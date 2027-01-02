@@ -4,7 +4,7 @@ One JSON file, `verification/registry.json`, with a list named `invariants`. `re
 
 | Rule field | Value |
 |---|---|
-| `id`, `name` | Short ID, such as `FIN-001`, and a name |
+| `id`, `name` | Short ID, such as `ORD-001` or `FIN-001`, and a name |
 | `criticality` | `critical` or `normal`. A critical rule must pass everything |
 | `statement` | One plain sentence for the owner |
 | `property` | The exact version that a program can check |

@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: Finds the business rules that software must never break, gets them approved by their owner, and checks them with proofs, model checking and tests against the real code. Labels each result as proven, model checked, tested, disproven or inconclusive. Use when someone asks to verify or prove money movement, balances, retries, concurrency, approvals or state changes, to find invariants, or to check that AI-written code follows the rules.
+description: Finds the business rules that software must never break, gets them approved by their owner, and checks them with proofs, model checking and tests against the real code. Labels each result as proven, model checked, tested, disproven or inconclusive. Works for any software, such as orders, bookings, inventory, access control, health records and payments. Use when someone asks what must never go wrong, to find invariants, to verify or prove retries, concurrency, limits, permissions, approvals, state changes or money movement, or to check that AI-written code follows the rules.
 license: Apache-2.0
 ---
 
@@ -18,13 +18,13 @@ Show that important rules hold, and say exactly how far the evidence goes. A pro
 
 ## 1. Pick one small area
 
-If the user asks about a whole small service, treat it as the area. Otherwise start with one workflow where a mistake costs money or trust and the rules rarely change. Internal transfers are a good first choice. Ask what business result the workflow is for, because correct code can still solve the wrong problem.
+If the user asks about a whole small service, treat it as the area. Otherwise start with one workflow where a mistake costs money, safety, privacy or trust and the rules rarely change. Good first choices are placing an order, booking the last seat, checking who may open a record, or moving money between accounts. Ask what business result the workflow is for, because correct code can still solve the wrong problem.
 
 Ordinary tests are enough for screens, reports and rules that change often. Say so.
 
 ## 2. Find the rules
 
-Read the requirements, policies, code, database schema and existing tests. Draft each rule as an invariant: something that is always true, whatever happens. Use [references/banking-rules.md](references/banking-rules.md) for common ones, and for what to ask about each.
+Read the requirements, policies, code, database schema and existing tests. Draft each rule as an invariant: something that is always true, whatever happens. Use [references/common-rules.md](references/common-rules.md) for common ones in any software, and for what to ask about each. If the software handles money, loans or payments, also use [references/banking-rules.md](references/banking-rules.md).
 
 Look hardest at retries, requests that overlap, failures halfway through, and other programs that write to the same tables. Most real bugs are there, not in the arithmetic.
 
@@ -45,7 +45,7 @@ python3 SKILL/scripts/verify.py digest verification/registry.json
 ```
 
 ```json
-"approval": {"by": "Name", "role": "Payments product owner", "date": "2027-01-15", "digest": "..."}
+"approval": {"by": "Name", "role": "Product owner", "date": "2027-01-15", "digest": "..."}
 ```
 
 If the meaning of the rule changes later, the approval stops counting. The script cannot tell who typed it, so protect the registry with a required review from the rule's owner.
@@ -105,4 +105,4 @@ Use only the labels in [references/evidence.md](references/evidence.md). Never w
 
 ## Worked example
 
-[examples/internal-transfer](examples/internal-transfer/README.md) checks three rules for a transfer between accounts, with real code, a real database, a proof, a concurrency model and three broken versions.
+[examples/internal-transfer](examples/internal-transfer/README.md) comes from banking, but the method is the same for any software. It checks three rules for a transfer between accounts, with real code, a real database, a proof, a concurrency model and three broken versions.

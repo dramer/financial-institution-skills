@@ -1,6 +1,6 @@
-# Common rules, and what to ask
+# Common rules for money and banking
 
-These are starting points, not policy. The institution's own owners decide the exact rule, exceptions and limits.
+Use these with [common-rules.md](common-rules.md), which covers any software and shows how to turn a rule into a property. These are starting points, not policy. The institution's own owners decide the exact rule, exceptions and limits.
 
 | Rule | Plain statement | Ask the owner | Where it usually breaks |
 |---|---|---|---|
@@ -18,12 +18,3 @@ These are starting points, not policy. The institution's own owners decide the e
 | Outside systems | A reply of "later" or no reply is never treated as done or as failed | Who may act while the result is unknown? Who undoes it? | A return or cancel accepted while an earlier request can still apply |
 | Automatic decisions | Nothing is approved automatically unless every check ran and passed | Does a missing or unreadable document count as a fail? What if a rule is switched off? | An empty list of checks counting as "all passed", a setting that changes midway |
 | Date order | Nothing expires before it starts | Which time zone and business calendar? Is the last day included? | Time zones, month ends, daylight saving changes |
-
-## Turning a rule into a property
-
-Write it so that a program can say yes or no.
-
-- Weak: "Transfers are safe to retry."
-- Better: "For every key, at most one debit and one credit are saved, also when requests with that key overlap."
-
-Then name one case that breaks it. If nobody can think of one, the rule is probably too vague.

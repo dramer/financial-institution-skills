@@ -17,7 +17,7 @@ body:
     id: group
     attributes:
       label: Group
-      description: Setup, general, financial, federal or state. For a state skill, name the state.
+      description: Verification, setup, general, financial, federal or state. For a state skill, name the state.
     validations:
       required: true
   - type: textarea
