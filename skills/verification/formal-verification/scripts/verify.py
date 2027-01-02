@@ -6,7 +6,9 @@
   verify.py check REGISTRY           compare receipts with the files as they are now
 
 `run` starts the commands listed in the registry, without a shell. Read them first.
-Exit codes for `check`: 0 gate passed, 1 gate failed, 2 registry is not valid.
+Use the project's own Python, because `{python}` in a command means the Python running this.
+Exit codes: 0 gate passed, 1 gate failed (also when a rule is broken or not approved),
+2 registry is not valid.
 """
 import argparse
 import hashlib
@@ -86,8 +88,16 @@ def problems(registry):
 def file_hashes(root, names):
     hashes = {}
     for name in names:
-        path = root / name
-        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        found = [name]
+        if "*" in name:
+            start, pattern = name.split("*", 1)
+            folder, _, stem = start.rpartition("/")
+            found = sorted(Path(os.path.relpath(path, root)).as_posix()
+                           for path in (root / folder).glob(f"{stem}*{pattern}")
+                           if path.is_file() and "__pycache__" not in path.parts) or [name]
+        for item in found:
+            path = root / item
+            hashes[item] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
     return hashes
 
 
@@ -137,11 +147,13 @@ def commit(root):
 
 def excerpt(output, text):
     """The lines that explain a result, rather than the summary at the end."""
-    lines = output.strip().splitlines()
-    for sign in (text, "Error", "error"):
-        for number, line in enumerate(lines):
-            if sign in line:
-                return lines[max(0, number - 1):number + 7]
+    lines = [line.strip()[:300] for line in output.strip().splitlines()]
+    named = list(dict.fromkeys(line for line in lines if text in line))
+    if named:
+        return named[:4]
+    for number, line in enumerate(lines):
+        if "error" in line.lower():
+            return lines[max(0, number - 1):number + 7]
     return lines[-8:]
 
 
@@ -230,7 +242,10 @@ def assess(registry, root, receipts):
             rows.append((f"{name} {invariant['name']}", state, "none", "none", "Not run"))
         if critical and not covered and not any("/" in f for f in failures[before:]):
             failures.append(f"{name}: nothing current supports it in the running code")
-    return sorted(rows, key=lambda row: row[4] != "Disproven"), failures
+    rank = [0 if row[4] == "Disproven" else 2 if row[4] in LABELS.values() else 1 for row in rows]
+    worst = {row[0]: min(n for n, other in zip(rank, rows) if other[0] == row[0]) for row in rows}
+    order = sorted(range(len(rows)), key=lambda i: (worst[rows[i][0]], rows[i][0], rank[i]))
+    return [rows[i] for i in order], failures
 
 
 def main():

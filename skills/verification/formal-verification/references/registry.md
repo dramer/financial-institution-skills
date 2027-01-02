@@ -23,7 +23,7 @@ Changing any field above `approval` ends the approval.
 | `target` | `model` or `implementation` |
 | `command` | A list, run from the registry's folder without a shell. `{python}` is the Python that runs the script, `${NAME}` an environment variable, `${VERIFY_TMP}` a temporary folder |
 | `env` | Optional settings for the real run |
-| `files` | Every file that the result depends on, such as `../src/transfer.ts`, the tests and the dependency lock file |
+| `files` | Every file that the result depends on: the code, the tests and the dependency lock file. Patterns work, such as `../src/**/*.py` |
 | `limits` | What this check does not cover. Repeat nothing from `exclusions` |
 | `timeout_seconds` | For each run. The default is 300 |
 | `counterexample` | `exit_codes`, and `text` that must appear in the output. Anything else that fails is inconclusive |

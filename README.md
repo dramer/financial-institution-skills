@@ -62,7 +62,7 @@ For any financial institution.
 
 ```bash
 claude plugin marketplace add dramer/financial-institution-skills
-claude plugin install veriwright@dramer-financial-institution-skills
+claude plugin install veriwright@dramer
 ```
 
 ## What it runs, sends and stores
@@ -87,4 +87,4 @@ These skills are not legal or compliance advice. They draft work for a qualified
 
 [Open an issue](https://github.com/dramer/financial-institution-skills/issues/new/choose) to report a bug, correct a legal point, suggest a skill or ask a question. Never post customer data or internal documents. For a security problem, read [SECURITY.md](SECURITY.md) first. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
-Licensed under [Apache 2.0](LICENSE).
+Created by David Ramer ([dramer](https://github.com/dramer)). Licensed under [Apache 2.0](LICENSE), see [NOTICE](NOTICE).

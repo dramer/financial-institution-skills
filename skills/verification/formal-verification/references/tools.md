@@ -22,6 +22,20 @@ Start with property-based tests. They are the quickest to learn and they run the
 - **Skipped tests.** Test tools often report skipped tests as success. A name filter that matches nothing may also pass. Make a missing database stop the run with an error, and let the broken version expose the rest.
 - **A failure for another reason.** A crash is not a counterexample. Put the rule's ID in each assertion message, and use it as `counterexample.text`.
 
+- **A starting state that cannot happen.** A test that builds records by hand can report a failure that the code could never produce.
+- **Checking only the end.** When several people act, record what was true at the moment the change landed. The final state may hide a wrong step, or blame a right one.
+
+## Calls to another system
+
+The risky pattern is check, slow call, save. Replace the other system with a fake that counts requests. Run the action once for each request *n*, and let a second person act during request *n*. Then repeat it with each reply that the system can give: done, refused, "later", and no reply although the change was made. Never test against the live system.
+
+## MySQL
+
+- The default isolation level is REPEATABLE READ. In a transaction, a plain `SELECT` keeps showing the data from its first read, while `SELECT ... FOR UPDATE` and `UPDATE` see the latest. Code that is right on PostgreSQL may be wrong here.
+- To see who is waiting for a row lock, read `performance_schema.data_lock_waits`.
+- `GET_LOCK(name, seconds)` belongs to the connection, not the transaction. Release it on every path, and take care with connection pools.
+- SQLite is not a stand-in for MySQL or PostgreSQL in overlap tests.
+
 ## Z3
 
 `unsat` for the opposite of the rule means proven. `sat` gives a counterexample. `unknown` is inconclusive. See [arithmetic.py](../examples/internal-transfer/model/arithmetic.py). Z3 integers have no size limit, so check overflow separately.

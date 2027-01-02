@@ -14,6 +14,8 @@ These are starting points, not policy. The institution's own owners decide the e
 | Permission | Only an allowed person or program may do this | Who may act for someone else? What happens when access is removed midway? | A check on the screen but not in the service |
 | Two-person approval | One person cannot fill both roles | Do two accounts of one person count as two? Can a person approve a change that they edited? | Comparing roles instead of people, edits after approval |
 | Valid state changes | A rejected loan cannot be funded | Can it be reopened, by whom, and what is checked again? | A second path that writes the state directly, a late action on an item that has already moved on |
+| What was reviewed is what is sent | The facts that a person or a rule approved are still true when the action happens | Which changes need a new review: amount, terms, documents? | Comparing some fields and not others, a long wait between review and action |
+| Outside systems | A reply of "later" or no reply is never treated as done or as failed | Who may act while the result is unknown? Who undoes it? | A return or cancel accepted while an earlier request can still apply |
 | Automatic decisions | Nothing is approved automatically unless every check ran and passed | Does a missing or unreadable document count as a fail? What if a rule is switched off? | An empty list of checks counting as "all passed", a setting that changes midway |
 | Date order | Nothing expires before it starts | Which time zone and business calendar? Is the last day included? | Time zones, month ends, daylight saving changes |
 

@@ -1,6 +1,6 @@
 {
-  "name": "dramer-financial-institution-skills",
-  "owner": { "name": "dramer" },
+  "name": "dramer",
+  "owner": { "name": "David Ramer" },
   "description": "Skills for teams that build software for, or work in, banks and credit unions.",
   "plugins": [
     {

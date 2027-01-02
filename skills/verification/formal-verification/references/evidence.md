@@ -4,7 +4,7 @@
 |---|---|---|
 | **Proven** | A solver or proof tool found no exception under the stated assumptions | "Proven for this model" or "proven for this code", whichever it covered |
 | **Model checked** | A tool explored every state of a model, up to a stated size | "Holds in every state of a model with 3 requests" |
-| **Tested** | Tests ran the code and found no failure | "No failure in 150 generated cases" |
+| **Tested** | Tests ran the code and found no failure | "No failure in 150 generated cases", or "in all 72 combinations of status and role" if you listed every one |
 | **Never shown to fail** | The check passed, but has no broken version to compare with | Say that the check itself is untested |
 | **Disproven** | There is a counterexample | "Breaks when two requests arrive together", with the steps |
 | **Inconclusive** | Unknown, time limit, missing tool, unexpected error, the broken version was not caught, or the fixed version failed | "We do not know" |

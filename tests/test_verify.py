@@ -70,6 +70,16 @@ class VerifyTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("out of date", text)
 
+    def test_a_pattern_notices_changed_and_new_files(self):
+        (self.root / "src/deep").mkdir(parents=True)
+        (self.root / "src/deep/a.py").write_text("1")
+        item = self.approve(rule(check(files=["src/**/*.py"])))
+        self.assertEqual(self.call("run", item)[0], 0)
+        self.assertEqual(self.call("check", item)[0], 0)
+        (self.root / "src/b.py").write_text("2")
+        self.assertIn("out of date", self.call("check", item)[1])
+        self.assertEqual(self.call("run", self.approve(rule(check(files=["none/*.py"]))))[0], 1)
+
     def test_only_a_recognized_failure_is_a_counterexample(self):
         for given, expected in (
             (check(1, "R-1 broken"), "disproven"),

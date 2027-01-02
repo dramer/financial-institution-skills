@@ -38,7 +38,7 @@ Save the rules in `verification/registry.json` in the user's project. The fields
 
 Show the owner the plain statement, scope, assumptions, exclusions and one example of breaking the rule. Ask them to approve, change or reject it. Technical reviewers check the assumptions.
 
-Once a person has approved it, they record the approval, or tell you to, with the value from the command below. Run every command here from the user's project, and replace `SKILL` with the full path of this skill's folder.
+Once a person has approved it, they record the approval, or tell you to, with the value from the command below. Run every command here from the user's project, with the project's own Python, such as `.venv/bin/python`. Replace `SKILL` with the full path of this skill's folder.
 
 ```bash
 python3 SKILL/scripts/verify.py digest verification/registry.json
@@ -54,19 +54,22 @@ If the owner is away, write down the questions, state the assumptions you chose,
 
 ## 5. Build the checks
 
-Every critical rule needs at least one check that **runs the real code**. Start there. If a test already breaks the rule, stop and report it, because a model adds nothing until the code is fixed. Add a model or proof where the logic is hard to cover with tests.
+Every critical rule needs at least one check that **runs the real code**. Start there. If a test already breaks the rule, skip the model, because it adds nothing until the code is fixed. Otherwise add a model or proof where the logic is hard to cover with tests.
 
 | The risk is in | Use |
 |---|---|
 | Arithmetic, limits, rounding, eligibility logic | Property-based tests. Add Z3 or Dafny for complex logic |
 | Overlap, retries, crashes, order of events | Tests that force the overlap on the real database. Add TLA+ for the design |
+| A call to another system, between a check and a save | Tests with a fake of that system, where someone else acts during each call to it |
 | Who may do what, and in which state | Tests over every role and state. Add TLA+ for long workflows |
 
 [references/tools.md](references/tools.md) has setup, samples for Python, .NET and TypeScript, and known traps.
 
 For each check, also write a **broken version**: the same check on code or a model with one realistic fault. If the check passes the broken version, it proves nothing. The registry calls this `control`.
 
-**If the real code is already wrong**, a broken copy of it shows little. Write a proposed fix in the `verification` folder, register it as `reference`, and make the broken version one fault away from it. The check must fail on the real code and pass on the fix. Otherwise the check itself may be impossible to pass.
+**If the real code is already wrong**, a broken copy of it shows little. Write a proposed fix in the `verification` folder, register it as `reference`, and make the broken version one fault away from it. The check must fail on the real code and pass on the fix. Otherwise the check itself may be impossible to pass. For Python, [assets/code_variants.py](assets/code_variants.py) switches between these versions without touching the project's files.
+
+If the fix guards something in two places, removing one guard may change nothing. Test each guard with a case that only it can stop.
 
 ## 6. Run them
 
@@ -80,7 +83,7 @@ Only these receipts count as results. Never edit `receipts.json` or report a res
 
 ## 7. Look into failures
 
-Read the counterexample. If it came from a model, repeat it as a small test against the real code. Then decide which is wrong: the code, the model, the check or the rule. If it is the rule, go back to the owner. Show a proposed code fix and wait for approval, unless the user has already asked for fixes.
+Read the counterexample. If it came from a model, repeat it as a small test against the real code. Check that its starting state can really happen, and that it is not a documented choice. Then decide which is wrong: the code, the model, the check or the rule. If it is the rule, go back to the owner. Show a proposed code fix and wait for approval, unless the user has already asked for fixes.
 
 ## 8. Keep it true
 
@@ -92,10 +95,11 @@ This fails when a critical rule is not approved, has a failed, missing or inconc
 
 ## Report
 
-1. **Decision needed:** each rule waiting for approval, with its plain statement and an example of breaking it, and your questions
-2. **Results:** the table from the script, with each counterexample in plain words
-3. **Not covered:** assumptions, exclusions and limits, in plain words
-4. **Next:** the one check that would reduce the most risk
+1. **What breaks:** each counterexample in plain words, worst first, with the file and line, the steps, and how likely it is. Say that the likelihood is your judgment
+2. **Decision needed:** each rule waiting for approval, with its plain statement and an example of breaking it, and your questions
+3. **Results:** the table from the script
+4. **Not covered:** assumptions, exclusions and limits, in plain words
+5. **Next:** the one check or fix that would reduce the most risk
 
 Use only the labels in [references/evidence.md](references/evidence.md). Never write that an application is "verified" or "proven correct". Name the rule, what was checked and the limits.
 
