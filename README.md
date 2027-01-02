@@ -1,4 +1,4 @@
-![Veriwright logo](assets/logo.png)
+![Veriwright logo: the math sign for "in every case", which looks like a V with a gold bar](assets/logo.png)
 
 # Veriwright
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Veriwright</title>
+  <rect width="200" height="200" rx="44" fill="#13294B"/>
+  <path d="M66 86 H134" stroke="#F2A93B" stroke-width="20"/>
+  <path d="M46 46 L100 156 L154 46" fill="none" stroke="#F6F1E7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
