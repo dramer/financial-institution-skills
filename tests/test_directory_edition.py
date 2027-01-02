@@ -30,6 +30,11 @@ class DirectoryEditionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertNotRegex(path.read_text(), r"scripts/|verify\.py|receipts|\.\./(?:examples|assets)")
 
+    def test_no_page_starts_a_command_when_it_loads(self):
+        # Claude Code runs the text between backticks that follow an exclamation mark.
+        for path in EDITION.rglob("*.md"):
+            self.assertNotIn("!`", path.read_text(), path)
+
     def test_links_work(self):
         for path in EDITION.rglob("*.md"):
             for target in re.findall(r"\]\((?!http|#)([^)]+)\)", path.read_text()):

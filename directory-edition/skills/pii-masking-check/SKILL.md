@@ -19,7 +19,7 @@ List every place that writes a log, using your search tools. Leave out dependenc
 | JavaScript, TypeScript, React | `console.`, `logger.`, `log.`, `process.stdout`, `Sentry.` |
 | Python | `print(`, `logging.`, `logger.`, `log.`, `sys.stderr`, `sentry_sdk.` |
 | .NET | `Console.Write`, `Debug.Write`, `Trace.Write`, `Log.`, `LogInformation` and the other levels, `LoggerMessage`, `BeginScope` |
-| Rust | `println!`, `eprintln!`, `dbg!`, and `trace!` to `error!` from `log` or `tracing`, `#[instrument` |
+| Rust | the macros `println`, `eprintln` and `dbg`, `trace` to `error` from `log` or `tracing`, and `#[instrument` |
 | Swift | `print(`, `debugPrint(`, `dump(`, `NSLog`, `os_log`, `Logger` |
 
 Search for the project's own logging helpers too, then for the code that calls them.
