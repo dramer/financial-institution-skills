@@ -8,9 +8,9 @@ A working list for deciding what to share. Everything not marked **Drafted** is 
 | [General](#2-general) | Useful in any industry |
 | [Financial](#3-financial) | Useful at any financial institution, and not built around one law |
 | [Federal](#4-federal) | Built around US federal rules for banks and credit unions |
-| [State](#5-state) | Built around one state's law, starting with Florida |
+| [State](#5-state) | Built around a law that only some states have |
 
-Each skill is built around a job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Names and definitions follow [FIBO](https://github.com/edmcouncil/fibo). FIBO covers concepts, not controls, so each skill also names the rule or standard it relies on.
+Each skill is built around a job, not a programming language. Where the job involves code, the skill holds guidance for Node.js, Python, .NET, Rust and React in separate reference files, so Claude loads only the one it needs. Each skill names the rule or standard it relies on.
 
 ## 1. Setup
 
@@ -30,9 +30,8 @@ Each skill is built around a job, not a programming language. Where the job invo
 
 ## 3. Financial
 
-| Skill | What it would help with | Standard alongside FIBO | Order |
+| Skill | What it would help with | Standard or guidance | Order |
 |---|---|---|---|
-| [`fibo-vocabulary`](skills/financial/fibo-vocabulary/SKILL.md) | Consistent names and definitions in models, APIs and events | None | Drafted |
 | [`quality-requirements-interview`](skills/financial/quality-requirements-interview/SKILL.md) | Testable requirements for recovery, security, privacy, audit trail and retention | Agency safeguards rules, PCI DSS, WCAG | Drafted |
 | `card-data-handling` | Keeping card numbers out of logs, screens, storage and tests | PCI DSS | 1 |
 | `money-and-rounding` | Exact amounts, currency, rounding and allocation | ISO 4217 | 2 |
@@ -47,7 +46,6 @@ Which rules apply depends on the type of institution and its regulator, so each 
 
 | Skill | What it would produce | Public basis | Order |
 |---|---|---|---|
-| [`reg-e-dispute-review`](skills/federal/reg-e-dispute-review/SKILL.md) | Deadlines, missing facts and a case summary | Regulation E, 12 CFR 1005.11 | Drafted |
 | `customer-data-privacy` | Design choices: which data to collect, who may see it, how long to keep it | Interagency safeguards guidelines, 12 CFR 748 for credit unions | 1 |
 | `complaint-triage` | Category, severity, possible regulation, draft acknowledgement | CFPB complaint categories | 2 |
 | `vendor-due-diligence` | Document checklist, gaps and questions | 2023 interagency third-party risk guidance | 3 |
@@ -57,19 +55,9 @@ Which rules apply depends on the type of institution and its regulator, so each 
 
 ## 5. State
 
-A topic that every state regulates, such as breach notice, is one skill in the general or financial group, with a page for each state. This group holds rules that only some states have, and skills that cover one state so far. `fl-unclaimed-property` and `fl-exploitation-hold` can move to a shared skill once other states are added.
+A topic that every state regulates, such as breach notice, is one skill in the general or financial group, with a page for each state. This group is for rules that only some states have. It is empty for now.
 
 State skills start with the state's abbreviation, so nobody applies one in the wrong place. Each one states the law's edition and the date it was checked. If this group grows, each state can become its own plugin.
-
-### Florida
-
-| Skill | What it would produce | Public basis | Order |
-|---|---|---|---|
-| [`fl-exploitation-hold`](skills/state/florida/fl-exploitation-hold/SKILL.md) | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | Drafted |
-| [`fl-fair-access-check`](skills/state/florida/fl-fair-access-check/SKILL.md) | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | Drafted |
-| [`fl-unclaimed-property`](skills/state/florida/fl-unclaimed-property/SKILL.md) | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | Drafted |
-
-All three skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
 
 ## How overlapping skills divide the work
 

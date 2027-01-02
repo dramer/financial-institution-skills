@@ -47,7 +47,6 @@ Use this form for each one:
 - State the conditions: load, time window, environment and how it is measured.
 - Name the source: a person's role, a policy the user supplied or a cited rule.
 - Keep "required by rule" separate from "chosen by the institution".
-- Use FIBO terms for financial concepts when the `fibo-vocabulary` skill is available.
 
 ## 4. Check, then deliver
 
