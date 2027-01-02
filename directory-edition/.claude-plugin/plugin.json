@@ -1,0 +1,12 @@
+{
+  "name": "veriwright",
+  "displayName": "Veriwright",
+  "version": "0.11.0",
+  "icon": "./.claude-plugin/icon.png",
+  "description": "Guides Claude to find the rules that your software must never break, get them approved by their owner, and check them with your project's own test and proof tools. Also guides reviews for personal data in logs and hardcoded secrets. Instructions only, with no scripts. Each skill drafts work for a person to review and decide on.",
+  "author": { "name": "David Ramer", "url": "https://github.com/dramer" },
+  "homepage": "https://github.com/dramer/veriwright",
+  "repository": "https://github.com/dramer/veriwright",
+  "license": "Apache-2.0",
+  "keywords": ["formal-verification", "invariants", "testing", "requirements", "compliance", "pii", "secrets"]
+}

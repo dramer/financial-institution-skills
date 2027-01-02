@@ -57,6 +57,8 @@ claude plugin marketplace add dramer/veriwright
 claude plugin install veriwright@dramer
 ```
 
+Claude's public directory takes only instructions, text and images from most publishers, so a smaller edition without scripts is prepared for it in [directory-edition](directory-edition/README.md). Its page lists the differences. Install one edition, not both.
+
 ## What it runs, sends and stores
 
 The plugin has no connectors, hooks or servers. Five skills can run Python scripts on the machine where Claude is working. The scripts use only the standard library and make no network calls. Only `formal-verification` saves a file:

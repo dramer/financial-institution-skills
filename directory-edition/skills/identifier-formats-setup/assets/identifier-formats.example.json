@@ -1,0 +1,12 @@
+{
+  "formats": [
+    {
+      "name": "example account number",
+      "level": "high",
+      "regex": "\\bEX-\\d{8}\\b",
+      "field_names": ["example account"],
+      "match_examples": ["EX-00000001", "EX-12345678"],
+      "no_match_examples": ["EX-1234", "12345678"]
+    }
+  ]
+}

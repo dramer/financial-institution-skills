@@ -24,9 +24,14 @@ Keep company-specific policy out of the skill. Have the skill ask for it instead
 8. Put date or money arithmetic in a tested script, not in prose.
 9. Add the skill to the README table and raise `version` in `.claude-plugin/plugin.json`.
 
+## The directory edition
+
+`directory-edition` is what Claude's directory lists. It may hold only Markdown, JSON and images, because the directory refuses scripts, PDFs and dependency lists from publishers it has not verified. Do not add a script under another name or inside a page. When you change a shared reference page, copy it there too, and keep both versions equal in the two `plugin.json` files. `tests/test_directory_edition.py` checks this.
+
 ## Checks
 
 ```bash
 claude plugin validate . --profile directory --strict
+claude plugin validate directory-edition --profile directory --strict
 python3 -m unittest discover tests
 ```
