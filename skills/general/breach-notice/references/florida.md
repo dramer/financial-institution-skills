@@ -1,4 +1,4 @@
-# Section 501.171, Florida Statutes: security of personal information
+# Florida: section 501.171, Florida Statutes
 
 Summary of the 2026 Florida Statutes, checked 2027-01-01. It is not legal advice. Read the [current text](https://m.flsenate.gov/Statutes/501.171) before relying on it. The 2026 change to this section (chapter 2026-52, section 9) concerned the definition of proprietary information in subsection (11), not the notice rules.
 
@@ -46,8 +46,3 @@ Written good cause given to the department within the 30 days allows 15 more day
 ## Penalties
 
 For missed notices: $1,000 a day for the first 30 days, then $50,000 for each further 30-day period up to 180 days, and no more than $500,000 in total. They apply per breach, not per person. (9)(b)
-
-## Federal rules to check as well
-
-- Bank regulators: [12 CFR 304, Subpart C](https://www.ecfr.gov/current/title-12/chapter-III/subchapter-A/part-304/subpart-C) (FDIC), with matching OCC and Federal Reserve rules. Customer notice guidance is in the supplement to [12 CFR 30, Appendix B](https://www.law.cornell.edu/cfr/text/12/part-30/appendix-B).
-- NCUA: [12 CFR 748.1(c)](https://www.law.cornell.edu/cfr/text/12/748.1), with member notice guidance in [12 CFR 748, Appendix B](https://www.law.cornell.edu/cfr/text/12/appendix-B_to_part_748).

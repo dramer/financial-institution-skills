@@ -40,7 +40,7 @@ body:
     attributes:
       label: Version
       description: The plugin version, and where you use Claude (Claude Code, claude.ai or another app).
-      placeholder: 0.7.0 in Claude Code on macOS
+      placeholder: 0.8.0 in Claude Code on macOS
     validations:
       required: false
   - type: checkboxes

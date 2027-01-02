@@ -24,6 +24,7 @@ Each skill is built around a job, not a programming language. Where the job invo
 |---|---|---|---|
 | [`pii-masking-check`](skills/general/pii-masking-check/SKILL.md) | Finding the code that writes logs, and making sure that no personal data goes into them | NIST SP 800-122, OWASP Logging Cheat Sheet | Drafted |
 | [`hardcoded-secrets-check`](skills/general/hardcoded-secrets-check/SKILL.md) | Finding connection strings, passwords and keys in files without showing them, then moving and rotating them | OWASP Secrets Management Cheat Sheet | Drafted |
+| [`breach-notice`](skills/general/breach-notice/SKILL.md) | Who must be told about a data breach, by when, and how federal notice rules fit in. One page for each state: California, Florida, Illinois, New York and Texas so far | Each state's breach law | Drafted |
 | `synthetic-test-data` | Realistic made-up people, accounts and transactions, so real data stays out of testing | NIST SP 800-188 | 1 |
 | `ai-use-case-risk-review` | Risk questions and controls for a proposed AI feature | NIST AI RMF | 2 |
 
@@ -56,6 +57,8 @@ Which rules apply depends on the type of institution and its regulator, so each 
 
 ## 5. State
 
+A topic that every state regulates, such as breach notice, is one skill in the general or financial group, with a page for each state. This group holds rules that only some states have, and skills that cover one state so far. `fl-unclaimed-property` and `fl-exploitation-hold` can move to a shared skill once other states are added.
+
 State skills start with the state's abbreviation, so nobody applies one in the wrong place. Each one states the law's edition and the date it was checked. If this group grows, each state can become its own plugin.
 
 ### Florida
@@ -63,15 +66,15 @@ State skills start with the state's abbreviation, so nobody applies one in the w
 | Skill | What it would produce | Public basis | Order |
 |---|---|---|---|
 | [`fl-exploitation-hold`](skills/state/florida/fl-exploitation-hold/SKILL.md) | Steps, dates and records when a transaction is delayed because an adult aged 65 or older, or a vulnerable adult, may be a victim of financial exploitation | [s. 415.10341](https://m.flsenate.gov/Statutes/415.10341), Florida Statutes | Drafted |
-| [`fl-breach-notice`](skills/state/florida/fl-breach-notice/SKILL.md) | Who must be told about a data breach, by when, and how federal notice rules fit in | [s. 501.171](https://m.flsenate.gov/Statutes/501.171), Florida Statutes | Drafted |
 | [`fl-fair-access-check`](skills/state/florida/fl-fair-access-check/SKILL.md) | Questions on whether a decision to deny or end service rests on customer-specific risk, plus the yearly attestation date | [s. 655.0323](https://m.flsenate.gov/Statutes/655.0323), Florida Statutes | Drafted |
 | [`fl-unclaimed-property`](skills/state/florida/fl-unclaimed-property/SKILL.md) | Dormancy, notice and reporting dates for inactive accounts | Chapter 717, Florida Statutes, as changed by [chapter 2026-174](https://www.flsenate.gov/Session/Bill/2026/1452) | Drafted |
 
-All four skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
+All three skills summarize the 2026 Florida Statutes. They need review by Florida counsel or compliance before use.
 
 ## How overlapping skills divide the work
 
 - `customer-data-privacy` guides the design. `pii-masking-check` finds personal data that existing code writes to logs. `hardcoded-secrets-check` finds credentials in files. `card-data-handling` adds the stricter rules for card numbers.
+- `breach-notice` summarizes state laws, so it needs review by counsel before use. It says so when a state is not covered yet.
 - Federal skills never assume state law. State skills say where federal law also applies.
 
 ## Left out on purpose

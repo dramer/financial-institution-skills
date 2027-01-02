@@ -28,6 +28,7 @@ Useful in any software project.
 |---|---|
 | [pii-masking-check](skills/general/pii-masking-check/SKILL.md) | Finds the code that writes logs and makes sure that no personal data goes into them. Covers JavaScript, TypeScript, React, Python, .NET, Rust and Swift. |
 | [hardcoded-secrets-check](skills/general/hardcoded-secrets-check/SKILL.md) | Finds connection strings, passwords and keys in files without showing their values. |
+| [breach-notice](skills/general/breach-notice/SKILL.md) | Works out who must be told about a data breach, by when, and how federal rules fit in. Covers **California, Florida, Illinois, New York and Texas** only, and needs review by counsel before use. |
 
 ### Financial
 
@@ -53,7 +54,6 @@ These apply only in Florida. They need review by Florida counsel or compliance b
 | Skill | What it does |
 |---|---|
 | [fl-exploitation-hold](skills/state/florida/fl-exploitation-hold/SKILL.md) | Prepares dates, notices and records when a transaction may be delayed for suspected exploitation of an older or vulnerable adult. |
-| [fl-breach-notice](skills/state/florida/fl-breach-notice/SKILL.md) | Works out who must be told about a data breach, by when, and how federal rules fit in. |
 | [fl-fair-access-check](skills/state/florida/fl-fair-access-check/SKILL.md) | Reviews the reasons for denying or ending service, in a decision, policy or code, and gives complaint and attestation dates. |
 | [fl-unclaimed-property](skills/state/florida/fl-unclaimed-property/SKILL.md) | Works out dormancy, owner notice and report dates for inactive accounts, checks and safe deposit boxes. |
 
@@ -61,6 +61,7 @@ These apply only in Florida. They need review by Florida counsel or compliance b
 
 - "We may need to hold a wire for an older customer in Florida. What are the steps and dates?"
 - "Check our logging code and make sure no PII goes to the logs."
+- "We had a data breach that affects people in Texas and California. Who do we tell, and by when?"
 - "Look for connection strings and passwords in this project."
 - "Set up our account number formats."
 - "Interview me about the non-functional requirements for our new dispute intake app."
@@ -80,7 +81,7 @@ claude plugin install charterwise@dramer-financial-institution-skills
 
 The plugin has no connectors, hooks or servers. Eight skills can run small Python scripts on the machine where Claude is working. They use only the standard library, make no network calls and save nothing:
 
-- `reg-e-dispute-review` and the four Florida skills calculate dates.
+- `reg-e-dispute-review`, `breach-notice` and the three Florida skills calculate dates.
 - `identifier-formats-setup` tests number patterns.
 - `pii-masking-check` reads source code and log files.
 - `hardcoded-secrets-check` reads project files, and asks git which ones it tracks.

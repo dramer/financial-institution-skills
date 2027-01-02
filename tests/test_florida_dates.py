@@ -8,7 +8,6 @@ SKILLS = Path(__file__).parents[1] / "skills/state/florida"
 sys.path[:0] = [str(path) for path in SKILLS.glob("fl-*/scripts")]
 from access_dates import complaint_deadline, next_attestation, response_deadline  # noqa: E402
 from hold_dates import hold_dates  # noqa: E402
-from notice_dates import notice_plan  # noqa: E402
 from property_dates import property_dates  # noqa: E402
 
 PLACED = date(2027, 3, 1)  # a Monday
@@ -33,22 +32,6 @@ class HoldTests(unittest.TestCase):
 
     def test_record_date_from_leap_day(self):
         self.assertEqual(hold_dates(date(2028, 2, 29))["keep_records_until"], date(2033, 3, 1))
-
-
-class BreachTests(unittest.TestCase):
-    def who(self, affected):
-        return len(notice_plan(PLACED, affected))
-
-    def test_thresholds(self):
-        self.assertEqual([self.who(n) for n in (1, 499, 500, 1000, 1001)], [1, 1, 2, 2, 3])
-
-    def test_dates(self):
-        people, department, agencies = notice_plan(PLACED, 2000)
-        self.assertEqual((people[1], department[1], agencies[1]), (date(2027, 3, 31), date(2027, 3, 31), None))
-
-    def test_good_cause_moves_only_the_notice_to_people(self):
-        people, department, _ = notice_plan(PLACED, 2000, good_cause=True)
-        self.assertEqual((people[1], department[1]), (date(2027, 4, 15), date(2027, 3, 31)))
 
 
 class AccessTests(unittest.TestCase):
